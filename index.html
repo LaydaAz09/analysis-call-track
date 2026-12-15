@@ -76,10 +76,58 @@ body{color:#08170F}
 dialog{border:0;border-radius:14px;padding:1.3rem;width:min(380px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(0,0,0,.45)}dialog h3{margin:0 0 .7rem}
 dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{display:block;width:100%;font:inherit;padding:.45rem .6rem;border:1px solid #B7CCC0;border-radius:8px}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:.6rem .9rem;max-width:calc(100vw - 2rem)}
+.fab div{display:flex;gap:.4rem;justify-content:flex-end}
+.fab button{font:inherit;font-weight:700;color:var(--muted);background:none;border:0;border-radius:10px;padding:.45rem .7rem;cursor:pointer}.fab button:hover{background:var(--mint)}
+#ghs{display:block;font-size:.76rem;max-width:300px;margin-left:auto;text-align:right}
+.wrap{padding-bottom:7rem}
+#gate{min-height:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(115deg,#084225,#0b5a34 45%,#31a96a)}
+.gbox{background:#fff;border-radius:28px;padding:2.4rem;width:min(700px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.gbox img{max-height:70px}.gbox h1{color:#0B5A34;margin:.8rem 0 .2rem;font-size:1.8rem}.gbox p{color:var(--muted);margin:0 0 1.6rem}
+#pilih{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+#pilih button{font:inherit;cursor:pointer;background:#F8FCFA;border:1px solid var(--line);border-radius:20px;padding:1.8rem 1.4rem;color:#0B5A34;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+#pilih button:hover{background:var(--mint);border-color:#93CFAF}#pilih b{font-size:1.25rem}#pilih span{color:var(--muted)}
+#pilih.hide,#lf.hide,#tf.hide,#gate.hide{display:none}
+#lf{max-width:320px;margin:0 auto;text-align:left}#lf label,#tf label{display:block;font-weight:700;margin-bottom:.6rem}
+#lf input,#tf input{display:block;width:100%;font:inherit;padding:.5rem .65rem;border:1px solid #B7CCC0;border-radius:8px}
+#lerr{color:var(--red);margin-bottom:.6rem}
+#lf button{font:inherit;width:100%;padding:.55rem;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:.4rem;cursor:pointer}
+#lf button.go{background:#0B5A34;color:#fff;font-weight:700}
+#tf{margin-bottom:.6rem;width:min(280px,80vw)}
+.gbox{max-width:700px}#lf{max-width:none}
+#lf .lj{display:block;color:#0B5A34;font-size:1.1rem;margin-bottom:.5rem}
+#lf input{font-size:1.05rem;padding:.95rem 1.1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem}
+.pw{position:relative}.pw input{padding-right:3.4rem!important}
+#lf #eye{position:absolute;right:.5rem;top:.55rem;width:auto;border:0;background:none;color:var(--muted);padding:.4rem;margin:0}
+#lf .aksi{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1rem}
+#lf .aksi button{width:auto;margin:0;padding:.8rem 1.7rem;border-radius:12px;font-weight:700;font-size:1.05rem}
+.fab{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.fab div{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:.55rem .8rem;flex-wrap:wrap;gap:.5rem}
+.fab button{font-size:1.05rem;padding:.55rem .9rem}
+#ghs:empty,#tf.hide{display:none}
+#ghs{background:#fff;border-radius:10px;padding:.3rem .7rem;box-shadow:0 4px 14px rgba(0,0,0,.1);margin:0}
+#tf{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:1rem;margin:0}
+#tf button{font-size:.95rem;background:#0B5A34;color:#fff;width:100%}#tf button:hover{background:#084225}
+.fab .hide{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate"><div class="gbox">
+  <img src="logo.png" alt="" onerror="this.remove()">
+  <h1>Contact Center Database</h1><p id="gp">Pilih cara masuk</p>
+  <div id="pilih">
+    <button type="button" id="asAdmin"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><b>Admin</b><span>Upload dan ubah data. Perlu username dan password.</span></button>
+    <button type="button" id="asView"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Pelihat</b><span>Lihat dashboard dengan data terakhir. Tanpa password.</span></button>
+  </div>
+  <form id="lf" class="hide">
+    <b class="lj">Login Admin</b>
+    <input id="user" required autocomplete="username" placeholder="Username" aria-label="Username">
+    <div class="pw"><input id="pass" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="button" id="eye" aria-label="Tampilkan password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div id="lerr"></div>
+    <div class="aksi"><button type="button" id="back">Kembali</button><button type="submit" class="go">Masuk</button></div>
+  </form>
+</div></div>
+<div class="wrap hide">
   <div class="hero">
     <h1>Analisa Call Track</h1>
   </div>
@@ -89,8 +137,8 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B5A34" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
     <div><b id="fname">Pilih file APR (.xlsx)</b><span>Klik atau tarik file Excel APR ke sini.</span></div>
   </label>
-  <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><button type="button" class="btn" id="ghbtn">Sambungkan GitHub</button><span id="ghs"></span></div>
-  <dialog id="dlg"><form method="dialog"><h3 id="dt"></h3><div id="df"></div><button class="btn" value="ok">OK</button> <button class="btn" value="batal" formnovalidate>Batal</button></form></dialog>
+  <div class="fab"><form id="tf" class="hide"><label>Repo (username/nama-repo)<input id="repo" required autocomplete="off"></label><label>Token GitHub<input id="token" type="password" required autocomplete="off"></label><button type="submit">Simpan token</button></form><span id="ghs"></span><div><button type="button" id="savebtn">☁️ Simpan ke Server</button><button type="button" id="ghbtn">🔑 Token</button><button type="button" id="outbtn">🚪 Keluar</button></div></div>
+  
   <div id="err" class="an hi hide" style="margin-top:.7rem"></div>
 
   <div id="out" class="hide">
@@ -492,18 +540,9 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   b.classList.add("act");$(b.dataset.t).classList.remove("hide");if(D)render();
 });
 
-const PASSWORD="bsn2026",PATH="data/apr.xlsx";
-let GH=null;try{GH=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
+const USERNAME="bsn2026",PASSWORD="bintangbsn",PATH="data/apr.xlsx";
+let LAST=null,GH=null;try{GH=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
 
-function ask(title,fields){
-  return new Promise(res=>{
-    const d=$("dlg");$("dt").textContent=title;d.returnValue="";
-    $("df").innerHTML=fields.map(f=>`<label>${f.label}<input id="q_${f.id}" type="${f.type||"text"}" autocomplete="off" required></label>`).join("");
-    fields.forEach(f=>$("q_"+f.id).value=f.value||"");
-    d.onclose=()=>res(d.returnValue==="ok"?Object.fromEntries(fields.map(f=>[f.id,$("q_"+f.id).value.trim()])):null);
-    d.showModal();
-  });
-}
 const fail=m=>{$("err").textContent=m;$("err").classList.remove("hide")};
 const status=m=>$("ghs").textContent=m;
 
@@ -547,20 +586,45 @@ async function pull(){
   }catch(e){status("Gagal mengambil data: "+e.message)}
 }
 
+let ADMIN=false;
+function cache(buf,name){try{let b="";new Uint8Array(buf).forEach(x=>b+=String.fromCharCode(x));localStorage.setItem("apr",JSON.stringify({name,b:btoa(b)}))}catch(e){}}
+function fromCache(){try{const c=JSON.parse(localStorage.getItem("apr"));if(!c)return false;return show(Uint8Array.from(atob(c.b),x=>x.charCodeAt(0)).buffer,c.name)}catch(e){return false}}
+
 async function upload(f){
-  const v=await ask("Masukkan password upload",[{id:"p",label:"Password",type:"password"}]);
-  if(!v)return;
-  if(v.p!==PASSWORD)return fail("Password salah. Data tidak diubah.");
+  if(!ADMIN)return;
   const buf=await f.arrayBuffer();
   if(!show(buf,f.name))return;
-  if(GH)await push(buf,f.name);else status("Belum tersambung ke server, data ini tidak tersimpan.");
+  LAST={buf,name:f.name};cache(buf,f.name);
+  if(GH)await push(buf,f.name);else status("Token belum diisi, data baru tersimpan di browser ini.");
 }
 
-$("ghbtn").onclick=async()=>{
-  const v=await ask("Sambungkan GitHub",[{id:"repo",label:"Repo (username/nama-repo)",value:GH&&GH.repo},{id:"token",label:"Token GitHub",type:"password"}]);
-  if(!v)return;
-  GH=v;try{localStorage.setItem("gh",JSON.stringify(v))}catch(e){}
-  pull();
+async function enter(admin){
+  ADMIN=admin;
+  $("gate").classList.add("hide");document.querySelector(".wrap").classList.remove("hide");
+  $("drop").classList.toggle("hide",!admin);$("savebtn").classList.toggle("hide",!admin);
+  $("ghbtn").classList.toggle("hide",!admin);
+  const ada=fromCache();
+  if(GH)await pull();else status(ada?"Menampilkan data terakhir di browser ini.":"Belum ada data di browser ini.");
+}
+
+$("asAdmin").onclick=()=>{$("pilih").classList.add("hide");$("lf").classList.remove("hide");$("gp").textContent="Masuk sebagai Admin";$("user").focus()};
+$("asView").onclick=()=>enter(false);
+$("eye").onclick=()=>{$("pass").type=$("pass").type==="password"?"text":"password"};
+$("back").onclick=()=>{$("lf").reset();$("lerr").textContent="";$("lf").classList.add("hide");$("pilih").classList.remove("hide");$("gp").textContent="Pilih cara masuk"};
+$("lf").onsubmit=e=>{e.preventDefault();
+  if($("user").value.trim()!==USERNAME||$("pass").value!==PASSWORD){$("lerr").textContent="Username atau password salah.";return}
+  $("lf").reset();enter(true);
+};
+$("outbtn").onclick=()=>location.reload();
+$("ghbtn").onclick=()=>{$("repo").value=GH?GH.repo:"";$("token").value="";$("tf").classList.toggle("hide")};
+$("tf").onsubmit=e=>{e.preventDefault();
+  GH={repo:$("repo").value.trim(),token:$("token").value.trim()};try{localStorage.setItem("gh",JSON.stringify(GH))}catch(x){}
+  $("tf").classList.add("hide");pull();
+};
+$("savebtn").onclick=()=>{
+  if(!LAST)return status("Upload file APR dulu, baru bisa disimpan.");
+  if(!GH)return status("Isi Token dulu.");
+  push(LAST.buf,LAST.name);
 };
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)upload(f)};
 $("fa").onchange=$("fg").onchange=()=>render();
@@ -568,7 +632,6 @@ $("reset").onclick=()=>{$("fa").value="";$("fg").value="";SEL=null;render()};
 const dz=$("drop");
 dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};dz.ondragleave=()=>dz.classList.remove("on");
 dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
-pull();
 </script>
 </body>
 </html>
