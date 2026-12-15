@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analisa Call Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#F4F7F5;--card:#fff;--ink:#14291D;--muted:#5E7568;--line:#DFE8E2;--dark:#0B5A34;--mid:#17844C;--mint:#E8F5ED;--accent:#F2B83B;--red:#D93025;--redbg:#FDECEC;--amber:#FFF6DF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:1.2rem 1.2rem 3rem}
+.hero{border-radius:18px;padding:1.4rem 1.8rem;color:#fff;background:linear-gradient(120deg,#084225,#117341);margin-bottom:1rem}
+.hero h1{margin:0;font-size:1.55rem;font-weight:800}
+.hero p{margin:.25rem 0 0;opacity:.9;font-size:.9rem}
+.drop{display:flex;align-items:center;gap:1rem;border:2px dashed #93CFAF;background:var(--mint);border-radius:14px;padding:1rem 1.2rem;cursor:pointer}
+.drop:hover,.drop.on{background:#d8efe1}
+.drop b{display:block}.drop span{color:var(--muted);font-size:.84rem}
+.bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1rem 0}
+.bar label{font-size:.74rem;font-weight:700;color:var(--muted);display:block;margin-bottom:.2rem}
+select,.btn{font:inherit;padding:.45rem .75rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+select{min-width:220px}
+.btn{cursor:pointer;font-weight:700;color:var(--dark);background:var(--mint)}
+.btn:hover{background:#d8efe1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.8rem;margin-bottom:1rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}
+.kpi small{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;display:block}
+.kpi b{display:block;font-size:1.6rem;font-weight:800;color:var(--dark);margin:.15rem 0}
+.kpi i{font-style:normal;font-size:.78rem;color:var(--muted);display:block}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:.84rem;padding:.45rem .95rem;border-radius:99px;cursor:pointer}
+.tab.act{background:var(--dark);color:#fff;border-color:var(--dark)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.card h2{margin:0 0 .25rem;font-size:1.05rem;font-weight:800;color:var(--dark)}
+.sub{color:var(--muted);font-size:.83rem;margin:0 0 .85rem}
+.tw{overflow-x:auto;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:.83rem}
+th,td{padding:.45rem .65rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:#F7FBF9;color:var(--muted);font-size:.72rem;text-transform:uppercase;position:sticky;top:0;z-index:1}
+th:first-child,td:first-child,.l{text-align:left}
+tr.k{cursor:pointer}tr.k:hover td{background:var(--mint)}tr.sel td{background:#d8efe1}
+tr.tot td{background:#F3F8F5;font-weight:800;border-top:2px solid var(--line)}
+.tag{display:inline-block;padding:.12rem .55rem;border-radius:99px;font-size:.71rem;font-weight:700;background:var(--mint);color:var(--dark)}
+.an{border-left:4px solid var(--accent);background:var(--amber);border-radius:10px;padding:.75rem .95rem;margin-bottom:.65rem}
+.an.hi{border-color:var(--red);background:var(--redbg)}.an.lo{border-color:var(--mid);background:var(--mint)}
+.an b{display:block;margin-bottom:.2rem}.an span{font-size:.84rem;display:block}
+.why{margin-top:.45rem;padding-top:.45rem;border-top:1px dashed rgba(0,0,0,.14);font-size:.82rem;color:var(--ink)}
+.why strong{color:var(--dark)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.ch{position:relative;height:380px}
+.hide{display:none}
+.row{display:grid;grid-template-columns:230px 1fr 150px;gap:.8rem;align-items:center;margin:.55rem 0}
+.row span{font-weight:700}.row span small{display:block;font-weight:500;color:var(--muted)}
+.track{background:#EEF2F0;border-radius:8px;height:26px;overflow:hidden}.track div{height:100%;min-width:3px}
+.val{text-align:right;font-weight:800}.val small{display:block;font-weight:500;color:var(--muted)}
+.kpis{display:none}
+@media(max-width:700px){.row{grid-template-columns:1fr auto}.row .track{grid-column:1/-1;order:3}}
+#tsplit{table-layout:fixed;width:100%;font-size:clamp(9px,.95vw,12px)}
+#tsplit th,#tsplit td{padding:.4rem .15rem;white-space:normal;overflow-wrap:break-word;position:static}
+#tsplit th{font-size:inherit;background:#E8F5ED}
+#tsplit th:nth-child(-n+2),#tsplit td:nth-child(-n+2){text-align:left;padding-left:.35rem}
+#tsplit th:first-child{width:10%}#tsplit th:nth-child(2){width:14%}
+th,#tsplit th{background:#0B5A34;color:#fff}
+th,td{border-bottom-color:#B7CCC0}
+tr.tot td{background:#BFE3CC;border-top:2px solid #0B5A34}
+body{color:#08170F}
+.track{background:#DCE6E0}
+.wrap{max-width:none}
+#tsplit{font-size:clamp(10px,.95vw,16px)}
+#tsplit th,#tsplit td{padding:.55rem .2rem}
+#tsplit th:first-child{width:11%}#tsplit th:nth-child(2){width:17%}
+#tsplit th:last-child,#tsplit td:last-child{padding-right:.7rem}
+dialog{border:0;border-radius:14px;padding:1.3rem;width:min(380px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}dialog h3{margin:0 0 .7rem}
+dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{display:block;width:100%;font:inherit;padding:.45rem .6rem;border:1px solid #B7CCC0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Analisa Call Track</h1>
+  </div>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".xlsx,.xls" hidden>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B5A34" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+    <div><b id="fname">Pilih file APR (.xlsx)</b><span>Klik atau tarik file Excel APR ke sini.</span></div>
+  </label>
+  <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><button type="button" class="btn" id="ghbtn">Sambungkan GitHub</button><span id="ghs"></span></div>
+  <dialog id="dlg"><form method="dialog"><h3 id="dt"></h3><div id="df"></div><button class="btn" value="ok">OK</button> <button class="btn" value="batal" formnovalidate>Batal</button></form></dialog>
+  <div id="err" class="an hi hide" style="margin-top:.7rem"></div>
+
+  <div id="out" class="hide">
+    <div class="bar">
+      <div><label>Filter Agen</label><select id="fa"></select></div>
+      <div><label>Filter Produk / Grup</label><select id="fg"></select></div>
+      <button type="button" class="btn" id="reset">Semua Data</button>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="tabs">
+      <button type="button" class="tab act" data-t="tab0">Ringkasan</button>
+      <button type="button" class="tab" data-t="tab1">Detail kode</button>
+      <button type="button" class="tab" data-t="tab2">Bandingkan agen &amp; produk</button>
+      <button type="button" class="tab" data-t="tab3">Tabel lengkap</button>
+      <button type="button" class="tab" data-t="tab4">Temuan</button>
+    </div>
+
+    <div id="tab0" class="pane">
+      <div class="card">
+        <h2>Alur dari data sampai deal</h2>
+        <p class="sub">Panjang batang dibandingkan dengan Total Data.</p>
+        <div id="funnel"></div>
+      </div>
+      <div class="card">
+        <h2>Hasil teleponnya apa saja?</h2>
+        <p class="sub">Semua status yang tercatat, digabung jadi 6 kelompok.</p>
+        <div id="cats"></div>
+      </div>
+    </div>
+
+    <div id="tab1" class="pane hide">
+      <div>
+        <div class="card">
+          <h2>Grafik Hasil Telepon</h2>
+          <p class="sub">Diurutkan dari jumlah terbanyak ke tersedikit.</p>
+          <div class="ch" style="height:460px"><canvas id="c1"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Tabel detail per kode (gabungan semua produk)</h2>
+          <p class="sub">Klik baris kode untuk melihat rincian per agen &amp; produk.</p>
+          <div class="tw" style="max-height:none"><table id="tcode"></table></div>
+          <div id="drill" class="hide" style="margin-top:.9rem"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Per agen, dipecah per produk</h2>
+        <p class="sub">Baris "Total" tiap agen sama dengan angka agen itu di tabel atas.</p>
+        <div class="tw" style="max-height:none"><table id="tsplit"></table></div>
+      </div>
+    </div>
+
+    <div id="tab2" class="pane hide">
+      <div class="card">
+        <h2>Hasil per agen</h2>
+        <p class="sub">Tiap batang = 100% status milik agen itu. n = jumlah status. Arahkan kursor untuk melihat angka.</p>
+        <div class="ch" id="b2"><canvas id="c2"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Hasil per produk</h2>
+        <p class="sub">Cara bacanya sama dengan grafik agen.</p>
+        <div class="ch" id="b3"><canvas id="c3"></canvas></div>
+      </div>
+    </div>
+
+    <div id="tab3" class="pane hide">
+      <div class="card">
+        <h2>Rekap per Produk (Sesuai Mapping)</h2>
+        <div class="tw"><table id="mprod"></table></div>
+      </div>
+      <div class="card">
+        <h2>Rekap per Agen</h2>
+        <div class="tw"><table id="magent"></table></div>
+      </div>
+    </div>
+
+    <div id="tab4" class="pane hide">
+      <div class="card">
+        <h2>Temuan Pola Data &amp; Penyebabnya</h2>
+        <p class="sub">Analisa kenapa pola angka tersebut muncul berdasarkan rincian per agen &amp; sistem APR.</p>
+        <div id="anom"></div>
+      </div>
+      <div class="card">
+        <h2>Baris Agen yang Dikecualikan Sesuai Mapping</h2>
+        <p class="sub">Baris-baris berikut tidak masuk hitungan 37.871 / 19.541 sesuai mapping gambar.</p>
+        <div id="exclList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=s=>{let n=0;for(const c of s)n=n*26+c.charCodeAt(0)-64;return n-1};
+const CODES=[
+  [101,"Invalid number"],[102,"Inactive / unregistered number"],
+  [201,"No answer"],[202,"Busy"],[203,"Mailbox"],[204,"Unreachable"],
+  [301,"No need"],[302,"Price / interest rate / fee not suitable"],[303,"Chose another bank"],
+  [304,"Bad experience / lack of trust"],[305,"Family disapproval"],[306,"Financial reason"],[307,"Other reason"],
+  [401,"Not qualified"],[402,"Data mismatch"],[403,"Hard complaint"],[404,"Duplicate data"],
+  [501,"Still considering"],[502,"Call back requested"],[601,"Agree / Deal"]
+];
+const NAME=Object.fromEntries(CODES);
+const GR=[
+  ["Number problem (1xx)","#5F6B7A"],
+  ["Not connected (2xx)","#E56A00"],
+  ["No interest (3xx)","#C11F1F"],
+  ["Not qualified (4xx)","#6A2FB5"],
+  ["Follow up (5xx)","#D9A400"],
+  ["Deal (6xx)","#006B33"]
+];
+const gi=c=>Math.floor(c/100)-1;
+const fi=n=>Math.round(n).toLocaleString("id-ID");
+const pct=x=>isFinite(x)?(x*100).toFixed(1).replace(".",",")+"%":"-";
+const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+const clean=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
+const norm=s=>clean(s).toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const PRODUCT_RULES=[
+  {
+    prod:"Ketersambungan Bale Syariah",
+    campaigns:["aktivasi bale_ntb all","aktivasi bale 27 oktober 2026","bsn_balesyariah_balikpapan","bale kemenag"],
+    excludeAgents:["wilyana parhan nur zaman"],
+    note:"Wilyana Parhan Nur Zaman dikecualikan (baris 20: 1.635 data / 736 utilized)."
+  },
+  {
+    prod:"BSN Prioritas-Drop Fund",
+    campaigns:["bsn_dropfund"],
+    excludeAgents:[],
+    note:"Dini Julianti & Muhammad Farell Ardhan."
+  },
+  {
+    prod:"BSN-Cicil Emas",
+    campaigns:["bsn_gemas_harmoni","cilembandung"],
+    excludeAgents:["muhammad farell ardhan"],
+    note:"Muhammad Farell Ardhan di Cilembang dikecualikan (baris 64: 21 data / 21 utilized)."
+  },
+  {
+    prod:"MRF-Refinancing",
+    campaigns:["bsn_mrf_refinancing"],
+    excludeAgents:["fadhilah amalia"],
+    note:"Fadhilah Amalia dikecualikan (baris 44: 2 data / 2 utilized)."
+  },
+  {
+    prod:"RFD Deposito",
+    campaigns:["bsn_rfd_deposito_1","bsn_rfd_deposito"],
+    excludeAgents:[],
+    note:"Ninal Fauza (6) & Amaliah (8) = 14 data."
+  },
+  {
+    prod:"ETB ONE",
+    campaigns:["data_all_etbone_belum_call_27_oktober_2026","data all etbone as of 27 oktober 2026","etbone_berminat","etbone_delivered","etbone_read"],
+    excludeAgents:[],
+    note:"Fadhilah Amalia, Wilyana Parhan Nur Zaman, Afifa Safrida, Amaliah."
+  },
+  {
+    prod:"Complaint to Sell",
+    campaigns:["complaint_to_sell_10_oktober_2026"],
+    excludeAgents:["dini julianti"],
+    note:"Dini Julianti dikecualikan (baris 67: 186 data / 154 utilized)."
+  }
+];
+
+function matchProduct(campRaw){
+  const cn=norm(campRaw);
+  for(const p of PRODUCT_RULES){
+    if(p.campaigns.includes(cn))return p;
+  }
+  return {prod:clean(campRaw)||"Lainnya",excludeAgents:[],note:""};
+}
+
+let D=null,CH={},SEL=null,AN=[];
+
+function parse(buf){
+  const wb=XLSX.read(buf,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
+  const cc={};
+  for(let r=3;r<9;r++)(rows[r]||[]).forEach((v,j)=>{const s=clean(v);if(/^\d{3}$/.test(s)&&NAME[+s]&&cc[+s]===undefined)cc[+s]=j});
+  if(Object.keys(cc).length<10)throw new Error("Format file tidak sesuai. Pastikan ini file Agent Production Report (APR).");
+
+  const C={campTot:L("C"),util:L("G"),att:L("P"),conn:L("S"),cont:L("AB")};
+  const mk=(r,row,nm,camp)=>{
+    const o={row,name:nm,camp,campTot:num(r[C.campTot]),util:num(r[C.util]),att:num(r[C.att]),conn:num(r[C.conn]),cont:num(r[C.cont]),codes:{}};
+    CODES.forEach(([c])=>o.codes[c]=cc[c]!==undefined?num(r[cc[c]]):0);
+    return o;
+  };
+
+  let hdr="",pend=[],allRows=[],included=[],excluded=[];
+  const flush=(campName,list)=>{
+    const rule=matchProduct(campName);
+    list.forEach(a=>{
+      a.camp=campName;
+      a.prod=rule.prod;
+      if(rule.excludeAgents.includes(norm(a.name))){
+        a.exclReason=rule.note||"Dikecualikan sesuai mapping";
+        excluded.push(a);
+      }else{
+        included.push(a);
+      }
+      allRows.push(a);
+    });
+  };
+
+  for(let i=9;i<rows.length;i++){
+    const r=rows[i]||[],nm=clean(r[0]);
+    if(!nm)continue;
+    const isNumC=r[C.campTot]!=null&&!isNaN(parseFloat(r[C.campTot]));
+    if(!isNumC){
+      if(pend.length&&hdr){flush(hdr,pend);pend=[]}
+      hdr=nm;continue;
+    }
+    if(/^grand total/i.test(nm)){
+      if(pend.length&&hdr){flush(hdr,pend);pend=[]}
+      break;
+    }
+    const isSubTot=/^total\s+/i.test(nm)||(hdr&&norm(nm)===norm(hdr));
+    if(isSubTot){
+      const camp=/^total\s+/i.test(nm)?clean(nm.replace(/^total\s+/i,"")):hdr;
+      flush(camp,pend);
+      pend=[];hdr="";continue;
+    }
+    pend.push(mk(r,i+1,nm,hdr));
+  }
+  if(pend.length&&hdr){flush(hdr,pend);pend=[]}
+  if(!included.length)throw new Error("Tidak ada data yang terbaca.");
+  return {included,excluded,allRows};
+}
+
+const sumC=rs=>{const t={};CODES.forEach(([c])=>t[c]=rs.reduce((s,r)=>s+r.codes[c],0));return t};
+const sumF=(rs,k)=>rs.reduce((s,r)=>s+r[k],0);
+const view=()=>{const a=$("fa").value,p=$("fg").value;return D.included.filter(r=>(!a||r.name===a)&&(!p||r.prod===p))};
+const grpSum=(t,g)=>CODES.filter(([c])=>gi(c)===g).reduce((s,[c])=>s+t[c],0);
+function topBy(rs,code){const m={};rs.forEach(r=>m[r.name]=(m[r.name]||0)+r.codes[code]);let b="",v=0;for(const k in m){if(m[k]>v){v=m[k];b=k}}return {b,v}}
+
+function anomalies(R){
+  const A=[],T=sumC(R),conn=sumF(R,"conn"),cont=sumF(R,"cont");
+  const add=(l,t,d,why)=>A.push({l,t,d,why});
+
+  // Hitung kontribusi per agen untuk penjelasan penyebab
+  const agents=[...new Set(R.map(r=>r.name))];
+  const agStats=agents.map(n=>{
+    const sub=R.filter(r=>r.name===n);
+    const sc=sumC(sub);
+    return {name:n,conn:sumF(sub,"conn"),cont:sumF(sub,"cont"),c101:sc[101],c102:sc[102],c201:sc[201],c202:sc[202],c203:sc[203],c204:sc[204]};
+  });
+
+  const n2=[201,202,203,204].reduce((s,c)=>s+T[c],0);
+  if(conn&&n2/conn>.4){
+    const worst=[...agStats].sort((a,b)=>(b.conn-b.cont)-(a.conn-a.cont)).slice(0,3).map(x=>`${x.name} (${fi(x.conn-x.cont)} dari ${fi(x.conn)})`).join(", ");
+    add("hi",
+      "Connected didominasi status 2xx (bukan percakapan nyata)",
+      `${fi(n2)} dari ${fi(conn)} connected (${pct(n2/conn)}) berupa kode 2xx (tidak diangkat / nada sibuk / mailbox / tidak terjangkau). Yang benar-benar terkontak hanya ${fi(cont)}.`,
+      `Selisih Connected dan Contacted dijabarkan per agen di tabel bawah. Dugaan (perlu dicek ke tim dialer): panggilan yang sudah berdering atau masuk mailbox ikut dihitung Connected.`
+    );
+    const br=(nm,x,cls)=>{const t=sumC(x),cn=sumF(x,"conn"),ct=sumF(x,"cont");return `<tr class="${cls}"><td>${esc(nm)}</td><td>${fi(cn)}</td><td>${fi(ct)}</td><td><b>${fi(cn-ct)}</b></td><td><b>${pct(cn?(cn-ct)/cn:NaN)}</b></td>${[201,202,203,204].map(c=>`<td>${fi(t[c])}</td>`).join("")}</tr>`};
+    const rasio=x=>{const c=sumF(x,"conn");return c?(c-sumF(x,"cont"))/c:0};
+    const urut=agents.map(n=>R.filter(r=>r.name===n)).filter(x=>rasio(x)>rasio(R)).sort((x,y)=>(sumF(y,"conn")-sumF(y,"cont"))-(sumF(x,"conn")-sumF(x,"cont")));
+    A[A.length-1].tbl=`<div class="tw" style="max-height:none;margin-top:.6rem;background:#fff"><table><thead><tr><th>Agen</th><th>Connected</th><th>Contacted</th><th>Selisih</th><th>% Selisih</th><th>201 No answer</th><th>202 Busy</th><th>203 Mailbox</th><th>204 Unreachable</th></tr></thead><tbody>${urut.map(x=>br(x[0].name,x,"")).join("")}${br("Rata-rata semua agen (total)",R,"tot")}</tbody></table></div><span style="margin-top:.4rem">Selisih = Connected − Contacted. Yang ditampilkan hanya agen dengan % selisih di atas rata-rata semua agen. Ini tanda untuk dicek, bukan bukti kesalahan agen.</span>`;
+  }
+
+  if(T[202]>10*(T[201]+1)){
+    const top202=[...agStats].sort((a,b)=>b.c202-a.c202).slice(0,3).map(x=>`${x.name} (${fi(x.c202)})`).join(", ");
+    add("hi",
+      "Kode 202 (Nada sibuk) jauh lebih tinggi dari 201 (Tidak diangkat)",
+      `202 = ${fi(T[202])} vs 201 = ${fi(T[201])} (plus 203 Mailbox = ${fi(T[203])}, 204 Tidak terjangkau = ${fi(T[204])}).`,
+      `Hampir seluruh agen mencatat 201 = 0 (hanya Fadhilah Amalia 1 kali) dan memilih 202 (terbanyak: ${top202}). Ini terjadi karena kebiasaan agen memilih disposition 202 saat panggilan tidak tersambung/direject nasabah, atau auto-mapping dialer memetakan panggilan tak terjawab ke kode 202.`
+    );
+  }
+
+  if(T[102]>5*(T[101]+1)||T[101]>5*(T[102]+1)){
+    const f102=agStats.filter(x=>x.c102>0).sort((a,b)=>b.c102-a.c102).slice(0,2).map(x=>`${x.name} (${fi(x.c102)})`).join(" & ");
+    const f101=agStats.filter(x=>x.c101>0).sort((a,b)=>b.c101-a.c101).slice(0,2).map(x=>`${x.name} (${fi(x.c101)})`).join(" & ");
+    add("mid",
+      "Pemakaian kode 101 vs 102 tidak merata antar agen",
+      `101 (Nomor tidak valid) = ${fi(T[101])} vs 102 (Nomor tidak aktif / tidak terdaftar) = ${fi(T[102])}.`,
+      `Setiap agen punya preferensi kode masing-masing untuk nomor bermasalah: ${f102} hampir selalu memakai 102, sedangkan ${f101} lebih sering memilih 101. Keduanya sama-sama berarti nomor gagal dihubungi.`
+    );
+  }
+
+  const never=CODES.filter(([c])=>T[c]===0).map(([c])=>`${c} (${NAME[c]})`);
+  if(never.length){
+    add("lo",
+      "Kode status dengan jumlah 0",
+      never.join(", "),
+      `Tidak ada satupun nasabah yang masuk kategori penolakan/kendala spesifik ini pada periode data, atau agen cenderung memakai kode umum (seperti 302 Harga/bunga tidak cocok atau 402 Data tidak sesuai).`
+    );
+  }
+  return A;
+}
+
+function mkChart(id,cfg){if(CH[id])CH[id].destroy();CH[id]=new Chart($(id),cfg)}
+
+function render(){
+  const rs=view(),T=sumC(rs);
+  const campTot=sumF(rs,"campTot"),ut=sumF(rs,"util"),conn=sumF(rs,"conn"),cont=sumF(rs,"cont"),att=sumF(rs,"att");
+  const totOut=CODES.reduce((s,[c])=>s+T[c],0);
+  const th=T[501]+T[502],dl=T[601];
+
+  $("kpis").innerHTML=[
+    ["Total Data",fi(campTot),`${pct(campTot?ut/campTot:NaN)} terpakai (utilized)`],
+    ["Data Utilized",fi(ut),`${fi(att)} call attempt`],
+    ["Connected / Contacted",`${fi(conn)} / ${fi(cont)}`,`${pct(conn?cont/conn:NaN)} connected jadi contacted`],
+    ["Follow Up (501–502)",fi(th),`${pct(cont?th/cont:NaN)} dari contacted`],
+    ["Deal (601)",fi(dl),`${pct(cont?dl/cont:NaN)} dari contacted`]
+  ].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
+
+  const bar=(label,hint,v,max,color,right)=>`<div class="row"><span>${label}<small>${hint}</small></span><div class="track"><div style="width:${max?Math.min(100,v/max*100):0}%;${v?"":"min-width:0;"}background:${color}"></div></div><div class="val">${fi(v)}<small>${right}</small></div></div>`;
+  const of=(a,b,t)=>b?`${pct(a/b)} dari ${t}`:"-";
+  $("funnel").innerHTML=[
+    ["Total data","semua data campaign",campTot,"#0B5A34",""],
+    ["Utilized","data yang sudah dipakai",ut,"#17844C",of(ut,campTot,"total data")],
+    ["Connected","panggilan masuk jaringan",conn,"#2F9E68",of(conn,ut,"utilized")],
+    ["Contacted","benar-benar bicara",cont,"#56B586",of(cont,conn,"connected")],
+    ["Follow up","kode 501 & 502",th,GR[4][1],of(th,cont,"contacted")],
+    ["Deal","kode 601",dl,GR[5][1],of(dl,cont,"contacted")]
+  ].map(f=>bar(f[0],f[1],f[2],campTot,f[3],f[4])).join("");
+  const cats=GR.map((g,i)=>({g,v:grpSum(T,i)})).sort((a,b)=>b.v-a.v),mx=cats[0].v;
+  $("cats").innerHTML=cats.map(x=>bar(x.g[0],"",x.v,mx,x.g[1],pct(totOut?x.v/totOut:NaN))).join("");
+
+  $("anom").innerHTML=AN.map(a=>`<div class="an ${a.l}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span>${a.why?`<div class="why"><strong>Kenapa bisa begini?</strong> ${esc(a.why)}</div>`:""}${a.tbl||""}</div>`).join("");
+  $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.name)} – ${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("");
+
+  const ag=[...new Set(rs.map(r=>r.name))].sort(),per=ag.map(n=>sumC(rs.filter(r=>r.name===n)));
+  $("tcode").innerHTML=`<thead><tr><th>Kode</th><th class="l">Status</th><th>Jumlah</th><th>Porsi</th>${ag.map(n=>`<th>${esc(n)}</th>`).join("")}<th class="l">Kategori</th></tr></thead><tbody>`+
+    CODES.map(([c,n])=>`<tr class="k ${SEL===c?"sel":""}" onclick="pick(${c})"><td><b>${c}</b></td><td class="l">${n}</td><td><b>${fi(T[c])}</b></td><td>${pct(totOut?T[c]/totOut:NaN)}</td>${per.map(m=>`<td>${fi(m[c])}</td>`).join("")}<td class="l"><span class="tag" style="background:${GR[gi(c)][1]}55;color:#08170F">${GR[gi(c)][0]}</span></td></tr>`).join("")+
+    `<tr class="tot"><td></td><td class="l">Total status tercatat</td><td>${fi(totOut)}</td><td>${totOut?"100,0%":"-"}</td>${per.map(m=>`<td>${fi(CODES.reduce((t,[c])=>t+m[c],0))}</td>`).join("")}<td></td></tr></tbody>`;
+  const baris=(a,p,x,cls)=>{const m=sumC(x);return `<tr class="${cls}"><td>${esc(a)}</td><td class="l">${esc(p)}</td>${CODES.map(([c])=>`<td>${fi(m[c])}</td>`).join("")}</tr>`};
+  const judul=`<tr><th>Agen</th><th class="l">Produk</th>${CODES.map(([c,n])=>`<th title="${esc(n)}">${c}</th>`).join("")}</tr>`;
+  $("tsplit").innerHTML=`<thead>${judul}</thead><tbody>`+
+    ag.map(n=>{const x=rs.filter(r=>r.name===n);return [...new Set(x.map(r=>r.prod))].map(p=>baris(n,p,x.filter(r=>r.prod===p),"")).join("")+baris(n,"Total",x,"tot")}).join(judul)+`</tbody>`;
+  drill(rs);
+
+  const sorted=CODES.filter(([c])=>T[c]>0).sort((a,b)=>T[b[0]]-T[a[0]]);
+  const sempit=$("c1").parentNode.clientWidth>0&&$("c1").parentNode.clientWidth<600;
+  const bungkus=t=>{const o=[""];t.split(" ").forEach(w=>{const k=o.length-1;if(o[k]&&(o[k]+" "+w).length>(sempit?20:60))o.push(w);else o[k]=o[k]?o[k]+" "+w:w});return o};
+  const total=sorted.reduce((a,[c])=>a+T[c],0);
+  const nilai={id:"nilai",afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.fillStyle="#14291D";x.font="700 11px sans-serif";x.textBaseline="middle";
+    ch.getDatasetMeta(0).data.forEach((e,i)=>{const v=ch.data.datasets[0].data[i];x.fillText(fi(v)+(sempit?"":" ("+pct(v/total)+")"),e.x+6,e.y)});x.restore()}};
+  $("c1").parentNode.style.height=(sorted.length*(sempit?44:32)+40)+"px";
+  mkChart("c1",{type:"bar",plugins:[nilai],data:{labels:sorted.map(([c,n])=>bungkus(c+" – "+n)),datasets:[{data:sorted.map(([c])=>T[c]),backgroundColor:sorted.map(([c])=>GR[gi(c)][1]),borderRadius:4}]},
+    options:{indexAxis:"y",maintainAspectRatio:false,layout:{padding:{right:sempit?44:96}},plugins:{legend:{display:false}},scales:{x:{grid:{color:"#E8EFEA"}},y:{afterFit:a=>{const x=a.chart.ctx;x.save();x.font="11px sans-serif";a.width=Math.max(...a.chart.data.labels.flat().map(t=>x.measureText(t).width))+22;x.restore()},ticks:{autoSkip:false,font:{size:11,family:"sans-serif"}}}}}});
+
+  const groupBy=(list,fn)=>{
+    const map=new Map();
+    list.forEach(r=>{
+      const k=fn(r);
+      if(!map.has(k))map.set(k,{label:k,rows:[]});
+      map.get(k).rows.push(r);
+    });
+    return [...map.values()];
+  };
+
+  const stack=(groups,id,box)=>{
+    const G=groups.map(g=>{const t=sumC(g.rows),v=GR.map((_,i)=>grpSum(t,i));return {label:g.label,v,n:v.reduce((a,b)=>a+b,0)}}).sort((a,b)=>b.n-a.n);
+    $(box).style.height=(G.length*46+110)+"px";
+    const ds=GR.map((g,i)=>({label:g[0],backgroundColor:g[1],raw:G.map(x=>x.v[i]),data:G.map(x=>x.n?x.v[i]/x.n*100:0)}));
+    const angka={id:"angka",afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.fillStyle="#14291D";x.font="700 11px sans-serif";x.textAlign="center";x.textBaseline="middle";
+      ch.data.datasets.forEach((d,i)=>{if(!ch.isDatasetVisible(i))return;ch.getDatasetMeta(i).data.forEach((e,j)=>{const p=e.getProps(["x","base","y"],true);if(Math.abs(p.x-p.base)>34)x.fillText(Math.round(d.data[j])+"%",(p.x+p.base)/2,p.y)})});x.restore()}};
+    mkChart(id,{type:"bar",plugins:[angka],data:{labels:G.map(x=>[x.label.length>24?x.label.slice(0,23)+"…":x.label,"n = "+fi(x.n)]),datasets:ds},
+      options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{position:"top",labels:{boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fi(c.dataset.raw[c.dataIndex])} (${pct(c.parsed.x/100)})`}}},scales:{x:{stacked:true,max:100,ticks:{callback:v=>v+"%"}},y:{stacked:true,ticks:{font:{size:11}}}}}});
+  };
+
+  const byAgent=groupBy(rs,r=>r.name);
+  const byProd=PRODUCT_RULES.map(p=>({label:p.prod,rows:rs.filter(r=>r.prod===p.prod)})).filter(g=>g.rows.length>0);
+
+  stack(byAgent,"c2","b2");
+  stack(byProd,"c3","b3");
+
+  renderTable(byProd,"mprod","Produk");
+  renderTable(byAgent,"magent","Agen");
+}
+
+function renderTable(groups,id,firstLabel){
+  const colTot=sumC(groups.flatMap(g=>g.rows));
+  const allR=groups.flatMap(g=>g.rows);
+  $(id).innerHTML=`<thead><tr><th>${firstLabel}</th><th>Total Data</th><th>Utilized</th><th>Attempt</th><th>Connected</th><th>Contacted</th><th>Follow Up</th><th>Deal</th>${CODES.map(([c,n])=>`<th title="${esc(n)}">${c}</th>`).join("")}</tr></thead><tbody>`+
+    groups.map(g=>{
+      const m=sumC(g.rows),fu=m[501]+m[502],dl=m[601];
+      return `<tr><td><b>${esc(g.label)}</b></td><td>${fi(sumF(g.rows,"campTot"))}</td><td>${fi(sumF(g.rows,"util"))}</td><td>${fi(sumF(g.rows,"att"))}</td><td>${fi(sumF(g.rows,"conn"))}</td><td>${fi(sumF(g.rows,"cont"))}</td><td>${fi(fu)}</td><td><b>${fi(dl)}</b></td>${CODES.map(([c])=>`<td>${m[c]?fi(m[c]):"·"}</td>`).join("")}</tr>`;
+    }).join("")+
+    `<tr class="tot"><td>Total</td><td>${fi(sumF(allR,"campTot"))}</td><td>${fi(sumF(allR,"util"))}</td><td>${fi(sumF(allR,"att"))}</td><td>${fi(sumF(allR,"conn"))}</td><td>${fi(sumF(allR,"cont"))}</td><td>${fi(colTot[501]+colTot[502])}</td><td>${fi(colTot[601])}</td>${CODES.map(([c])=>`<td>${fi(colTot[c])}</td>`).join("")}</tr></tbody>`;
+}
+
+function pick(c){SEL=SEL===c?null:c;render()}
+function drill(rs){
+  const el=$("drill");if(SEL==null){el.classList.add("hide");return}
+  const x=rs.filter(r=>r.codes[SEL]>0).sort((a,b)=>b.codes[SEL]-a.codes[SEL]);
+  el.classList.remove("hide");
+  el.innerHTML=`<b>Rincian Kode ${SEL} – ${esc(NAME[SEL])}</b><div class="tw" style="margin-top:.4rem"><table><thead><tr><th>Produk</th><th>Agen</th><th>Baris Excel</th><th>Jumlah</th></tr></thead><tbody>`+
+    (x.map(r=>`<tr><td class="l">${esc(r.prod)}</td><td class="l">${esc(r.name)}</td><td>${r.row}</td><td><b>${fi(r.codes[SEL])}</b></td></tr>`).join("")||`<tr><td class="l" colspan="4">Tidak ada data.</td></tr>`)+
+    `<tr class="tot"><td class="l" colspan="3">Total</td><td>${fi(x.reduce((s,r)=>s+r.codes[SEL],0))}</td></tr></tbody></table></div>`;
+}
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("act"));
+  document.querySelectorAll(".pane").forEach(x=>x.classList.add("hide"));
+  b.classList.add("act");$(b.dataset.t).classList.remove("hide");if(D)render();
+});
+
+const PASSWORD="bsn2026",PATH="data/apr.xlsx";
+let GH=null;try{GH=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
+
+function ask(title,fields){
+  return new Promise(res=>{
+    const d=$("dlg");$("dt").textContent=title;d.returnValue="";
+    $("df").innerHTML=fields.map(f=>`<label>${f.label}<input id="q_${f.id}" type="${f.type||"text"}" autocomplete="off" required></label>`).join("");
+    fields.forEach(f=>$("q_"+f.id).value=f.value||"");
+    d.onclose=()=>res(d.returnValue==="ok"?Object.fromEntries(fields.map(f=>[f.id,$("q_"+f.id).value.trim()])):null);
+    d.showModal();
+  });
+}
+const fail=m=>{$("err").textContent=m;$("err").classList.remove("hide")};
+const status=m=>$("ghs").textContent=m;
+
+function show(buf,name){
+  $("err").classList.add("hide");
+  try{
+    const data=parse(buf);
+    D=data;AN=anomalies(D.included);SEL=null;$("fname").textContent=name;
+    const opt=(a,t)=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
+    $("fa").innerHTML=opt([...new Set(D.included.map(r=>r.name))].sort(),"Semua Agen");
+    $("fg").innerHTML=opt(PRODUCT_RULES.map(p=>p.prod),"Semua Produk");
+    $("out").classList.remove("hide");render();return true;
+  }catch(e){fail(e.message);return false}
+}
+
+const api=()=>`https://api.github.com/repos/${GH.repo}/contents/${PATH}`;
+const gh=(accept,opt={})=>fetch(api(),{cache:"no-store",...opt,headers:{Authorization:"Bearer "+GH.token,Accept:accept}});
+const why=c=>({401:"token salah atau kedaluwarsa",403:"token tidak punya izin Contents: Read and write",404:"nama repo salah atau token tidak diberi akses",409:"data di server baru saja berubah, coba upload lagi"}[c]||"error "+c);
+
+async function push(buf,name){
+  status("Menyimpan ke GitHub…");
+  try{
+    const g=await gh("application/vnd.github+json");
+    if(!g.ok&&g.status!==404)throw new Error(why(g.status));
+    const sha=g.ok?(await g.json()).sha:undefined;
+    let bin="";new Uint8Array(buf).forEach(x=>bin+=String.fromCharCode(x));
+    const p=await gh("application/vnd.github+json",{method:"PUT",body:JSON.stringify({message:"Update APR: "+name,content:btoa(bin),sha})});
+    if(!p.ok)throw new Error(why(p.status));
+    status("Tersimpan di GitHub ("+GH.repo+").");
+  }catch(e){status("GAGAL disimpan ke server: "+e.message)}
+}
+
+async function pull(){
+  if(!GH)return status("Belum tersambung ke server.");
+  status("Mengambil data dari GitHub…");
+  try{
+    const r=await gh("application/vnd.github.raw+json");
+    if(r.status===404)return status("Belum ada data di server (atau nama repo / akses token salah). Upload file APR dulu.");
+    if(!r.ok)throw new Error(why(r.status));
+    if(show(await r.arrayBuffer(),"Data terakhir dari server"))status("Data diambil dari GitHub ("+GH.repo+").");
+  }catch(e){status("Gagal mengambil data: "+e.message)}
+}
+
+async function upload(f){
+  const v=await ask("Masukkan password upload",[{id:"p",label:"Password",type:"password"}]);
+  if(!v)return;
+  if(v.p!==PASSWORD)return fail("Password salah. Data tidak diubah.");
+  const buf=await f.arrayBuffer();
+  if(!show(buf,f.name))return;
+  if(GH)await push(buf,f.name);else status("Belum tersambung ke server, data ini tidak tersimpan.");
+}
+
+$("ghbtn").onclick=async()=>{
+  const v=await ask("Sambungkan GitHub",[{id:"repo",label:"Repo (username/nama-repo)",value:GH&&GH.repo},{id:"token",label:"Token GitHub",type:"password"}]);
+  if(!v)return;
+  GH=v;try{localStorage.setItem("gh",JSON.stringify(v))}catch(e){}
+  pull();
+};
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)upload(f)};
+$("fa").onchange=$("fg").onchange=()=>render();
+$("reset").onclick=()=>{$("fa").value="";$("fg").value="";SEL=null;render()};
+const dz=$("drop");
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};dz.ondragleave=()=>dz.classList.remove("on");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
+pull();
+</script>
+</body>
+</html>
