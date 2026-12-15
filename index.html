@@ -137,7 +137,7 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B5A34" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
     <div><b id="fname">Pilih file APR (.xlsx)</b><span>Klik atau tarik file Excel APR ke sini.</span></div>
   </label>
-  <div class="fab"><form id="tf" class="hide"><label>Repo (username/nama-repo)<input id="repo" required autocomplete="off"></label><label>Token GitHub<input id="token" type="password" required autocomplete="off"></label><button type="submit">Simpan token</button></form><span id="ghs"></span><div><button type="button" id="savebtn">☁️ Simpan ke Server</button><button type="button" id="ghbtn">🔑 Token</button><button type="button" id="outbtn">🚪 Keluar</button></div></div>
+  <div class="fab"><form id="tf" class="hide"><label>Token GitHub<input id="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label><div id="tokErr" style="color:#D93025;font-size:.85rem;margin:-.2rem 0 .6rem;min-height:0"></div><button type="submit" id="tokOk">Simpan token</button><button type="button" id="tokNo" style="background:none;color:#5E7568;margin-top:.3rem">Batal</button></form><span id="ghs"></span><div><button type="button" id="savebtn">☁️ Simpan ke Server</button><button type="button" id="ghbtn">🔑 Token</button><button type="button" id="outbtn">🚪 Keluar</button></div></div>
   
   <div id="err" class="an hi hide" style="margin-top:.7rem"></div>
 
@@ -540,11 +540,16 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   b.classList.add("act");$(b.dataset.t).classList.remove("hide");if(D)render();
 });
 
-const USERNAME="bsn2026",PASSWORD="bintangbsn",PATH="data/apr.xlsx";
-let LAST=null,GH=null;try{GH=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
+const USERNAME="bsn2026",PASSWORD="bintangbsn";
+/* ---- data tersimpan di repo GitHub (folder data/) — sistem sama dengan Contact Center Database ---- */
+const GH={owner:"laydaaz09",repo:"analysis-call-track",dir:"data"};
+const TOKEN_KEY="ccGhToken";
+const getTok=()=>{try{return localStorage.getItem(TOKEN_KEY)||""}catch(e){return ""}};
+let LAST=null;
 
 const fail=m=>{$("err").textContent=m;$("err").classList.remove("hide")};
 const status=m=>$("ghs").textContent=m;
+const fmtTs=t=>{try{return new Date(t).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}};
 
 function show(buf,name){
   $("err").classList.add("hide");
@@ -558,44 +563,63 @@ function show(buf,name){
   }catch(e){fail(e.message);return false}
 }
 
-const api=()=>`https://api.github.com/repos/${GH.repo}/contents/${PATH}`;
-const gh=(accept,opt={})=>fetch(api(),{cache:"no-store",...opt,headers:{Authorization:"Bearer "+GH.token,Accept:accept}});
-const why=c=>({401:"token salah atau kedaluwarsa",403:"token tidak punya izin Contents: Read and write",404:"nama repo salah atau token tidak diberi akses",409:"data di server baru saja berubah, coba upload lagi"}[c]||"error "+c);
-
-async function push(buf,name){
-  status("Menyimpan ke GitHub…");
-  try{
-    const g=await gh("application/vnd.github+json");
-    if(!g.ok&&g.status!==404)throw new Error(why(g.status));
-    const sha=g.ok?(await g.json()).sha:undefined;
-    let bin="";new Uint8Array(buf).forEach(x=>bin+=String.fromCharCode(x));
-    const p=await gh("application/vnd.github+json",{method:"PUT",body:JSON.stringify({message:"Update APR: "+name,content:btoa(bin),sha})});
-    if(!p.ok)throw new Error(why(p.status));
-    status("Tersimpan di GitHub ("+GH.repo+").");
-  }catch(e){status("GAGAL disimpan ke server: "+e.message)}
+function bytesToB64(u8){let s="";const C=0x8000;for(let i=0;i<u8.length;i+=C)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C));return btoa(s)}
+async function gh(path,opt={}){
+  const h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+getTok(),"X-GitHub-Api-Version":"2022-11-28"};
+  if(opt.body)h["Content-Type"]="application/json";
+  const r=await fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+path,{method:opt.method||"GET",headers:h,body:opt.body,cache:"no-store"});
+  if(!r.ok){
+    const e=new Error(r.status===401?"Token ditolak atau sudah kedaluwarsa.":(r.status===403||r.status===404)?"Token tidak punya akses ke repo "+GH.repo+" (butuh izin Contents: Read and write).":r.status===422?"Konflik saat menyimpan, coba klik Simpan lagi.":"GitHub error "+r.status);
+    e.status=r.status;throw e;
+  }
+  return r.status===204?null:r.json();
 }
 
-async function pull(){
-  if(!GH)return status("Belum tersambung ke server.");
-  status("Mengambil data dari GitHub…");
+let tokRes=null;
+function askToken(){return new Promise(res=>{
+  tokRes=res;$("token").value="";$("tokErr").textContent="";$("tf").classList.remove("hide");setTimeout(()=>$("token").focus(),50);
+})}
+function closeTok(v){$("tf").classList.add("hide");if(tokRes){const r=tokRes;tokRes=null;r(v)}}
+
+async function push(buf,name){
+  if(!getTok()&&!(await askToken())){status("Data belum tersimpan ke server. Klik ☁️ Simpan ke Server setelah token terhubung.");return}
+  status("Menyimpan ke GitHub…");
   try{
-    const r=await gh("application/vnd.github.raw+json");
-    if(r.status===404)return status("Belum ada data di server (atau nama repo / akses token salah). Upload file APR dulu.");
-    if(!r.ok)throw new Error(why(r.status));
-    if(show(await r.arrayBuffer(),"Data terakhir dari server"))status("Data diambil dari GitHub ("+GH.repo+").");
+    const br=(await gh("")).default_branch;
+    const head=(await gh("/git/ref/heads/"+br)).object.sha;
+    const baseTree=(await gh("/git/commits/"+head)).tree.sha;
+    const ts=Date.now();
+    const blob=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:bytesToB64(new Uint8Array(buf)),encoding:"base64"})});
+    const mb=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:JSON.stringify({name,updatedAt:ts}),encoding:"utf-8"})});
+    const nt=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:baseTree,tree:[
+      {path:GH.dir+"/apr.xlsx",mode:"100644",type:"blob",sha:blob.sha},
+      {path:GH.dir+"/meta.json",mode:"100644",type:"blob",sha:mb.sha}]})});
+    const nc=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Update APR: "+name,tree:nt.sha,parents:[head]})});
+    await gh("/git/refs/heads/"+br,{method:"PATCH",body:JSON.stringify({sha:nc.sha})});
+    status("Tersimpan ✔ Semua pengguna akan melihat data terbaru dalam ±1–2 menit.");
+  }catch(e){status("GAGAL disimpan ke server: "+(e.message||e))}
+}
+
+/* dibaca dari GitHub Pages (publik) — tidak perlu token, berlaku untuk Admin & Pelihat */
+async function pull(){
+  status("Mengambil data dari server…");
+  try{
+    let name="Data terakhir dari server",v=Date.now();
+    try{const m=await fetch(GH.dir+"/meta.json?t="+Date.now(),{cache:"no-store"});if(m.ok){const j=await m.json();if(j.name)name=j.name;if(j.updatedAt)v=j.updatedAt}}catch(e){}
+    const r=await fetch(GH.dir+"/apr.xlsx?v="+v,{cache:"no-store"});
+    if(r.status===404)return status("Belum ada data di server. Admin perlu upload file APR dulu.");
+    if(!r.ok)throw new Error("error "+r.status);
+    if(show(await r.arrayBuffer(),name))status("Terakhir diperbarui: "+fmtTs(v));
   }catch(e){status("Gagal mengambil data: "+e.message)}
 }
 
 let ADMIN=false;
-function cache(buf,name){try{let b="";new Uint8Array(buf).forEach(x=>b+=String.fromCharCode(x));localStorage.setItem("apr",JSON.stringify({name,b:btoa(b)}))}catch(e){}}
-function fromCache(){try{const c=JSON.parse(localStorage.getItem("apr"));if(!c)return false;return show(Uint8Array.from(atob(c.b),x=>x.charCodeAt(0)).buffer,c.name)}catch(e){return false}}
-
 async function upload(f){
   if(!ADMIN)return;
   const buf=await f.arrayBuffer();
   if(!show(buf,f.name))return;
-  LAST={buf,name:f.name};cache(buf,f.name);
-  if(GH)await push(buf,f.name);else status("Token belum diisi, data baru tersimpan di browser ini.");
+  LAST={buf,name:f.name};
+  await push(buf,f.name);
 }
 
 async function enter(admin){
@@ -603,8 +627,8 @@ async function enter(admin){
   $("gate").classList.add("hide");document.querySelector(".wrap").classList.remove("hide");
   $("drop").classList.toggle("hide",!admin);$("savebtn").classList.toggle("hide",!admin);
   $("ghbtn").classList.toggle("hide",!admin);
-  const ada=fromCache();
-  if(GH)await pull();else status(ada?"Menampilkan data terakhir di browser ini.":"Belum ada data di browser ini.");
+  try{localStorage.removeItem("apr");localStorage.removeItem("gh")}catch(e){}  /* buang cache lama di browser */
+  await pull();
 }
 
 $("asAdmin").onclick=()=>{$("pilih").classList.add("hide");$("lf").classList.remove("hide");$("gp").textContent="Masuk sebagai Admin";$("user").focus()};
@@ -616,14 +640,18 @@ $("lf").onsubmit=e=>{e.preventDefault();
   $("lf").reset();enter(true);
 };
 $("outbtn").onclick=()=>location.reload();
-$("ghbtn").onclick=()=>{$("repo").value=GH?GH.repo:"";$("token").value="";$("tf").classList.toggle("hide")};
-$("tf").onsubmit=e=>{e.preventDefault();
-  GH={repo:$("repo").value.trim(),token:$("token").value.trim()};try{localStorage.setItem("gh",JSON.stringify(GH))}catch(x){}
-  $("tf").classList.add("hide");pull();
+$("ghbtn").onclick=()=>{$("tf").classList.contains("hide")?askToken():closeTok(false)};
+$("tokNo").onclick=()=>closeTok(false);
+$("tf").onsubmit=async e=>{e.preventDefault();
+  const t=$("token").value.trim();if(!t){$("tokErr").textContent="Token belum diisi.";return}
+  $("tokOk").disabled=true;$("tokErr").textContent="Memeriksa…";
+  const old=getTok();try{localStorage.setItem(TOKEN_KEY,t)}catch(x){}
+  try{await gh("");$("tokErr").textContent="";status("Token tersambung ke "+GH.owner+"/"+GH.repo+".");closeTok(true)}
+  catch(err){try{old?localStorage.setItem(TOKEN_KEY,old):localStorage.removeItem(TOKEN_KEY)}catch(x){}$("tokErr").textContent=err.message}
+  $("tokOk").disabled=false;
 };
 $("savebtn").onclick=()=>{
   if(!LAST)return status("Upload file APR dulu, baru bisa disimpan.");
-  if(!GH)return status("Isi Token dulu.");
   push(LAST.buf,LAST.name);
 };
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)upload(f)};
