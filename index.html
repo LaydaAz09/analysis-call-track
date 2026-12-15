@@ -109,6 +109,16 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
 #tf{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:1rem;margin:0}
 #tf button{font-size:.95rem;background:#0B5A34;color:#fff;width:100%}#tf button:hover{background:#084225}
 .fab .hide{display:none}
+
+/* ---- tabel rekap bergrup (header hijau, grid tebal, arti kode di bawah angka) ---- */
+table.mp{border-collapse:collapse}
+table.mp th{position:static;background:#0B5A34;color:#fff;text-align:center;border:2px solid rgba(255,255,255,.65);font-size:.78rem;white-space:normal;min-width:96px;vertical-align:middle;line-height:1.25}
+table.mp th.l{text-align:left;min-width:190px}
+table.mp th.g1{background:#084225;font-size:.82rem;letter-spacing:.02em}
+table.mp th.g2{background:#17844C}
+table.mp th small{display:block;font-weight:400;font-size:.66rem;color:#DDF1E4;text-transform:none;margin-top:.2rem;line-height:1.25}
+table.mp td{border:2px solid #9DB9A9;text-align:center}
+table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
 </style>
 </head>
 <body>
@@ -143,7 +153,6 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
 
   <div id="out" class="hide">
     <div class="bar">
-      <div><label>Filter Agen</label><select id="fa"></select></div>
       <div><label>Filter Produk / Grup</label><select id="fg"></select></div>
       <button type="button" class="btn" id="reset">Semua Data</button>
     </div>
@@ -153,8 +162,8 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
     <div class="tabs">
       <button type="button" class="tab act" data-t="tab0">Ringkasan</button>
       <button type="button" class="tab" data-t="tab1">Detail kode</button>
-      <button type="button" class="tab" data-t="tab2">Bandingkan agen &amp; produk</button>
-      <button type="button" class="tab" data-t="tab3">Tabel lengkap</button>
+      <button type="button" class="tab" data-t="tab2">Bandingkan produk</button>
+      <button type="button" class="tab" data-t="tab3">Rincian</button>
       <button type="button" class="tab" data-t="tab4">Temuan</button>
     </div>
 
@@ -180,50 +189,42 @@ dialog label{display:block;font-weight:700;margin-bottom:.7rem}dialog input{disp
         </div>
         <div class="card">
           <h2>Tabel detail per kode (gabungan semua produk)</h2>
-          <p class="sub">Klik baris kode untuk melihat rincian per agen &amp; produk.</p>
+          <p class="sub">Klik baris kode untuk melihat rincian per produk.</p>
           <div class="tw" style="max-height:none"><table id="tcode"></table></div>
           <div id="drill" class="hide" style="margin-top:.9rem"></div>
         </div>
-      </div>
-      <div class="card">
-        <h2>Per agen, dipecah per produk</h2>
-        <p class="sub">Baris "Total" tiap agen sama dengan angka agen itu di tabel atas.</p>
-        <div class="tw" style="max-height:none"><table id="tsplit"></table></div>
+        <div class="card">
+          <h2>Rekap per Produk (Sesuai Mapping)</h2>
+          <p class="sub">Connected terdiri dari Y (Contacted) dan N (kode tidak terkontak). Kode yang tidak ada yang memilih tidak ditampilkan.</p>
+          <div class="tw" style="max-height:none"><table id="mfull" class="mp"></table></div>
+        </div>
       </div>
     </div>
 
     <div id="tab2" class="pane hide">
       <div class="card">
-        <h2>Hasil per agen</h2>
-        <p class="sub">Tiap batang = 100% status milik agen itu. n = jumlah status. Arahkan kursor untuk melihat angka.</p>
-        <div class="ch" id="b2"><canvas id="c2"></canvas></div>
-      </div>
-      <div class="card">
         <h2>Hasil per produk</h2>
-        <p class="sub">Cara bacanya sama dengan grafik agen.</p>
+        <p class="sub">Tiap batang = 100% status milik produk itu. n = jumlah status. Arahkan kursor untuk melihat angka.</p>
         <div class="ch" id="b3"><canvas id="c3"></canvas></div>
       </div>
     </div>
 
     <div id="tab3" class="pane hide">
       <div class="card">
-        <h2>Rekap per Produk (Sesuai Mapping)</h2>
-        <div class="tw"><table id="mprod"></table></div>
-      </div>
-      <div class="card">
-        <h2>Rekap per Agen</h2>
-        <div class="tw"><table id="magent"></table></div>
+        <h2>Rincian per Produk</h2>
+        <p class="sub">Connected terdiri dari Y (Contacted) dan N (kode tidak terkontak). Kode yang tidak ada yang memilih tidak ditampilkan.</p>
+        <div class="tw"><table id="mprod" class="mp"></table></div>
       </div>
     </div>
 
     <div id="tab4" class="pane hide">
       <div class="card">
         <h2>Temuan Pola Data &amp; Penyebabnya</h2>
-        <p class="sub">Analisa kenapa pola angka tersebut muncul berdasarkan rincian per agen &amp; sistem APR.</p>
+        <p class="sub">Analisa kenapa pola angka tersebut muncul berdasarkan rincian per produk &amp; sistem APR.</p>
         <div id="anom"></div>
       </div>
       <div class="card">
-        <h2>Baris Agen yang Dikecualikan Sesuai Mapping</h2>
+        <h2>Baris yang Dikecualikan Sesuai Mapping</h2>
         <p class="sub">Baris-baris berikut tidak masuk hitungan 37.871 / 19.541 sesuai mapping gambar.</p>
         <div id="exclList"></div>
       </div>
@@ -246,7 +247,7 @@ const NAME=Object.fromEntries(CODES);
 const GR=[
   ["Number problem (1xx)","#5F6B7A"],
   ["Not connected (2xx)","#E56A00"],
-  ["No interest (3xx)","#C11F1F"],
+  ["Not Interested (3xx)","#C11F1F"],
   ["Not qualified (4xx)","#6A2FB5"],
   ["Follow up (5xx)","#D9A400"],
   ["Deal (6xx)","#006B33"]
@@ -264,43 +265,43 @@ const PRODUCT_RULES=[
     prod:"Ketersambungan Bale Syariah",
     campaigns:["aktivasi bale_ntb all","aktivasi bale 27 oktober 2026","bsn_balesyariah_balikpapan","bale kemenag"],
     excludeAgents:["wilyana parhan nur zaman"],
-    note:"Wilyana Parhan Nur Zaman dikecualikan (baris 20: 1.635 data / 736 utilized)."
+    note:"Satu baris dikecualikan (baris 20: 1.635 data / 736 utilized)."
   },
   {
     prod:"BSN Prioritas-Drop Fund",
     campaigns:["bsn_dropfund"],
     excludeAgents:[],
-    note:"Dini Julianti & Muhammad Farell Ardhan."
+    note:""
   },
   {
     prod:"BSN-Cicil Emas",
     campaigns:["bsn_gemas_harmoni","cilembandung"],
     excludeAgents:["muhammad farell ardhan"],
-    note:"Muhammad Farell Ardhan di Cilembang dikecualikan (baris 64: 21 data / 21 utilized)."
+    note:"Satu baris di Cilembang dikecualikan (baris 64: 21 data / 21 utilized)."
   },
   {
     prod:"MRF-Refinancing",
     campaigns:["bsn_mrf_refinancing"],
     excludeAgents:["fadhilah amalia"],
-    note:"Fadhilah Amalia dikecualikan (baris 44: 2 data / 2 utilized)."
+    note:"Satu baris dikecualikan (baris 44: 2 data / 2 utilized)."
   },
   {
     prod:"RFD Deposito",
     campaigns:["bsn_rfd_deposito_1","bsn_rfd_deposito"],
     excludeAgents:[],
-    note:"Ninal Fauza (6) & Amaliah (8) = 14 data."
+    note:""
   },
   {
     prod:"ETB ONE",
     campaigns:["data_all_etbone_belum_call_27_oktober_2026","data all etbone as of 27 oktober 2026","etbone_berminat","etbone_delivered","etbone_read"],
     excludeAgents:[],
-    note:"Fadhilah Amalia, Wilyana Parhan Nur Zaman, Afifa Safrida, Amaliah."
+    note:""
   },
   {
     prod:"Complaint to Sell",
     campaigns:["complaint_to_sell_10_oktober_2026"],
     excludeAgents:["dini julianti"],
-    note:"Dini Julianti dikecualikan (baris 67: 186 data / 154 utilized)."
+    note:"Satu baris dikecualikan (baris 67: 186 data / 154 utilized)."
   }
 ];
 
@@ -371,52 +372,49 @@ function parse(buf){
 
 const sumC=rs=>{const t={};CODES.forEach(([c])=>t[c]=rs.reduce((s,r)=>s+r.codes[c],0));return t};
 const sumF=(rs,k)=>rs.reduce((s,r)=>s+r[k],0);
-const view=()=>{const a=$("fa").value,p=$("fg").value;return D.included.filter(r=>(!a||r.name===a)&&(!p||r.prod===p))};
+const view=()=>{const p=$("fg").value;return D.included.filter(r=>!p||r.prod===p)};
 const grpSum=(t,g)=>CODES.filter(([c])=>gi(c)===g).reduce((s,[c])=>s+t[c],0);
-function topBy(rs,code){const m={};rs.forEach(r=>m[r.name]=(m[r.name]||0)+r.codes[code]);let b="",v=0;for(const k in m){if(m[k]>v){v=m[k];b=k}}return {b,v}}
 
 function anomalies(R){
   const A=[],T=sumC(R),conn=sumF(R,"conn"),cont=sumF(R,"cont");
   const add=(l,t,d,why)=>A.push({l,t,d,why});
 
-  // Hitung kontribusi per agen untuk penjelasan penyebab
-  const agents=[...new Set(R.map(r=>r.name))];
-  const agStats=agents.map(n=>{
-    const sub=R.filter(r=>r.name===n);
-    const sc=sumC(sub);
+  // Kontribusi per campaign untuk penjelasan penyebab
+  const camps=[...new Set(R.map(r=>r.prod))];
+  const cStats=camps.map(n=>{
+    const sub=R.filter(r=>r.prod===n),sc=sumC(sub);
     return {name:n,conn:sumF(sub,"conn"),cont:sumF(sub,"cont"),c101:sc[101],c102:sc[102],c201:sc[201],c202:sc[202],c203:sc[203],c204:sc[204]};
   });
 
   const n2=[201,202,203,204].reduce((s,c)=>s+T[c],0);
   if(conn&&n2/conn>.4){
-    const worst=[...agStats].sort((a,b)=>(b.conn-b.cont)-(a.conn-a.cont)).slice(0,3).map(x=>`${x.name} (${fi(x.conn-x.cont)} dari ${fi(x.conn)})`).join(", ");
     add("hi",
       "Connected didominasi status 2xx (bukan percakapan nyata)",
       `${fi(n2)} dari ${fi(conn)} connected (${pct(n2/conn)}) berupa kode 2xx (tidak diangkat / nada sibuk / mailbox / tidak terjangkau). Yang benar-benar terkontak hanya ${fi(cont)}.`,
-      `Selisih Connected dan Contacted dijabarkan per agen di tabel bawah. Dugaan (perlu dicek ke tim dialer): panggilan yang sudah berdering atau masuk mailbox ikut dihitung Connected.`
+      `Selisih Connected dan Contacted dijabarkan per produk di tabel bawah. Dugaan (perlu dicek ke tim dialer): panggilan yang sudah berdering atau masuk mailbox ikut dihitung Connected.`
     );
     const br=(nm,x,cls)=>{const t=sumC(x),cn=sumF(x,"conn"),ct=sumF(x,"cont");return `<tr class="${cls}"><td>${esc(nm)}</td><td>${fi(cn)}</td><td>${fi(ct)}</td><td><b>${fi(cn-ct)}</b></td><td><b>${pct(cn?(cn-ct)/cn:NaN)}</b></td>${[201,202,203,204].map(c=>`<td>${fi(t[c])}</td>`).join("")}</tr>`};
     const rasio=x=>{const c=sumF(x,"conn");return c?(c-sumF(x,"cont"))/c:0};
-    const urut=agents.map(n=>R.filter(r=>r.name===n)).filter(x=>rasio(x)>rasio(R)).sort((x,y)=>(sumF(y,"conn")-sumF(y,"cont"))-(sumF(x,"conn")-sumF(x,"cont")));
-    A[A.length-1].tbl=`<div class="tw" style="max-height:none;margin-top:.6rem;background:#fff"><table><thead><tr><th>Agen</th><th>Connected</th><th>Contacted</th><th>Selisih</th><th>% Selisih</th><th>201 No answer</th><th>202 Busy</th><th>203 Mailbox</th><th>204 Unreachable</th></tr></thead><tbody>${urut.map(x=>br(x[0].name,x,"")).join("")}${br("Rata-rata semua agen (total)",R,"tot")}</tbody></table></div><span style="margin-top:.4rem">Selisih = Connected − Contacted. Yang ditampilkan hanya agen dengan % selisih di atas rata-rata semua agen. Ini tanda untuk dicek, bukan bukti kesalahan agen.</span>`;
+    const urut=camps.map(n=>R.filter(r=>r.prod===n)).filter(x=>rasio(x)>rasio(R)).sort((x,y)=>(sumF(y,"conn")-sumF(y,"cont"))-(sumF(x,"conn")-sumF(x,"cont")));
+    A[A.length-1].tbl=`<div class="tw" style="max-height:none;margin-top:.6rem;background:#fff"><table><thead><tr><th>Produk</th><th>Connected</th><th>Contacted</th><th>Selisih</th><th>% Selisih</th><th>201 No answer</th><th>202 Busy</th><th>203 Mailbox</th><th>204 Unreachable</th></tr></thead><tbody>${urut.map(x=>br(x[0].prod,x,"")).join("")}${br("Rata-rata semua produk (total)",R,"tot")}</tbody></table></div><span style="margin-top:.4rem">Selisih = Connected − Contacted. Yang ditampilkan hanya produk dengan % selisih di atas rata-rata. Ini tanda untuk dicek, bukan bukti kesalahan.</span>`;
   }
 
   if(T[202]>10*(T[201]+1)){
-    const top202=[...agStats].sort((a,b)=>b.c202-a.c202).slice(0,3).map(x=>`${x.name} (${fi(x.c202)})`).join(", ");
+    const top202=[...cStats].sort((a,b)=>b.c202-a.c202).slice(0,3).map(x=>`${x.name} (${fi(x.c202)})`).join(", ");
     add("hi",
       "Kode 202 (Nada sibuk) jauh lebih tinggi dari 201 (Tidak diangkat)",
       `202 = ${fi(T[202])} vs 201 = ${fi(T[201])} (plus 203 Mailbox = ${fi(T[203])}, 204 Tidak terjangkau = ${fi(T[204])}).`,
-      `Hampir seluruh agen mencatat 201 = 0 (hanya Fadhilah Amalia 1 kali) dan memilih 202 (terbanyak: ${top202}). Ini terjadi karena kebiasaan agen memilih disposition 202 saat panggilan tidak tersambung/direject nasabah, atau auto-mapping dialer memetakan panggilan tak terjawab ke kode 202.`
+      `Kode 201 hampir tidak dipakai, sedangkan 202 dominan (terbanyak di produk: ${top202}). Ini terjadi karena kebiasaan memilih disposition 202 saat panggilan tidak tersambung/direject nasabah, atau auto-mapping dialer memetakan panggilan tak terjawab ke kode 202.`
     );
   }
 
   if(T[102]>5*(T[101]+1)||T[101]>5*(T[102]+1)){
-    const f102=agStats.filter(x=>x.c102>0).sort((a,b)=>b.c102-a.c102).slice(0,2).map(x=>`${x.name} (${fi(x.c102)})`).join(" & ");
-    const f101=agStats.filter(x=>x.c101>0).sort((a,b)=>b.c101-a.c101).slice(0,2).map(x=>`${x.name} (${fi(x.c101)})`).join(" & ");
+    const f102=cStats.filter(x=>x.c102>0).sort((a,b)=>b.c102-a.c102).slice(0,2).map(x=>`${x.name} (${fi(x.c102)})`).join(" & ");
+    const f101=cStats.filter(x=>x.c101>0).sort((a,b)=>b.c101-a.c101).slice(0,2).map(x=>`${x.name} (${fi(x.c101)})`).join(" & ");
     add("mid",
-      "Pemakaian kode 101 vs 102 tidak merata antar agen",
+      "Pemakaian kode 101 vs 102 tidak merata",
       `101 (Nomor tidak valid) = ${fi(T[101])} vs 102 (Nomor tidak aktif / tidak terdaftar) = ${fi(T[102])}.`,
-      `Setiap agen punya preferensi kode masing-masing untuk nomor bermasalah: ${f102} hampir selalu memakai 102, sedangkan ${f101} lebih sering memilih 101. Keduanya sama-sama berarti nomor gagal dihubungi.`
+      `Pemilihan kode untuk nomor bermasalah berbeda antar produk: ${f102||"-"} hampir selalu memakai 102, sedangkan ${f101||"-"} lebih sering memilih 101. Keduanya sama-sama berarti nomor gagal dihubungi.`
     );
   }
 
@@ -425,7 +423,7 @@ function anomalies(R){
     add("lo",
       "Kode status dengan jumlah 0",
       never.join(", "),
-      `Tidak ada satupun nasabah yang masuk kategori penolakan/kendala spesifik ini pada periode data, atau agen cenderung memakai kode umum (seperti 302 Harga/bunga tidak cocok atau 402 Data tidak sesuai).`
+      `Tidak ada satupun nasabah yang masuk kategori penolakan/kendala spesifik ini pada periode data, atau pemilihan kode cenderung memakai kode umum (seperti 302 Harga/bunga tidak cocok atau 402 Data tidak sesuai).`
     );
   }
   return A;
@@ -461,16 +459,11 @@ function render(){
   $("cats").innerHTML=cats.map(x=>bar(x.g[0],"",x.v,mx,x.g[1],pct(totOut?x.v/totOut:NaN))).join("");
 
   $("anom").innerHTML=AN.map(a=>`<div class="an ${a.l}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span>${a.why?`<div class="why"><strong>Kenapa bisa begini?</strong> ${esc(a.why)}</div>`:""}${a.tbl||""}</div>`).join("");
-  $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.name)} – ${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("");
+  $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("");
 
-  const ag=[...new Set(rs.map(r=>r.name))].sort(),per=ag.map(n=>sumC(rs.filter(r=>r.name===n)));
-  $("tcode").innerHTML=`<thead><tr><th>Kode</th><th class="l">Status</th><th>Jumlah</th><th>Porsi</th>${ag.map(n=>`<th>${esc(n)}</th>`).join("")}<th class="l">Kategori</th></tr></thead><tbody>`+
-    CODES.map(([c,n])=>`<tr class="k ${SEL===c?"sel":""}" onclick="pick(${c})"><td><b>${c}</b></td><td class="l">${n}</td><td><b>${fi(T[c])}</b></td><td>${pct(totOut?T[c]/totOut:NaN)}</td>${per.map(m=>`<td>${fi(m[c])}</td>`).join("")}<td class="l"><span class="tag" style="background:${GR[gi(c)][1]}55;color:#08170F">${GR[gi(c)][0]}</span></td></tr>`).join("")+
-    `<tr class="tot"><td></td><td class="l">Total status tercatat</td><td>${fi(totOut)}</td><td>${totOut?"100,0%":"-"}</td>${per.map(m=>`<td>${fi(CODES.reduce((t,[c])=>t+m[c],0))}</td>`).join("")}<td></td></tr></tbody>`;
-  const baris=(a,p,x,cls)=>{const m=sumC(x);return `<tr class="${cls}"><td>${esc(a)}</td><td class="l">${esc(p)}</td>${CODES.map(([c])=>`<td>${fi(m[c])}</td>`).join("")}</tr>`};
-  const judul=`<tr><th>Agen</th><th class="l">Produk</th>${CODES.map(([c,n])=>`<th title="${esc(n)}">${c}</th>`).join("")}</tr>`;
-  $("tsplit").innerHTML=`<thead>${judul}</thead><tbody>`+
-    ag.map(n=>{const x=rs.filter(r=>r.name===n);return [...new Set(x.map(r=>r.prod))].map(p=>baris(n,p,x.filter(r=>r.prod===p),"")).join("")+baris(n,"Total",x,"tot")}).join(judul)+`</tbody>`;
+  $("tcode").innerHTML=`<thead><tr><th>Kode</th><th class="l">Status</th><th>Jumlah</th><th>Porsi</th><th class="l">Kategori</th></tr></thead><tbody>`+
+    CODES.filter(([c])=>T[c]>0).map(([c,n])=>`<tr class="k ${SEL===c?"sel":""}" onclick="pick(${c})"><td><b>${c}</b></td><td class="l">${n}</td><td><b>${fi(T[c])}</b></td><td>${pct(totOut?T[c]/totOut:NaN)}</td><td class="l"><span class="tag" style="background:${GR[gi(c)][1]}55;color:#08170F">${GR[gi(c)][0]}</span></td></tr>`).join("")+
+    `<tr class="tot"><td></td><td class="l">Total status tercatat</td><td>${fi(totOut)}</td><td>${totOut?"100,0%":"-"}</td><td></td></tr></tbody>`;
   drill(rs);
 
   const sorted=CODES.filter(([c])=>T[c]>0).sort((a,b)=>T[b[0]]-T[a[0]]);
@@ -503,35 +496,56 @@ function render(){
       options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{position:"top",labels:{boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fi(c.dataset.raw[c.dataIndex])} (${pct(c.parsed.x/100)})`}}},scales:{x:{stacked:true,max:100,ticks:{callback:v=>v+"%"}},y:{stacked:true,ticks:{font:{size:11}}}}}});
   };
 
-  const byAgent=groupBy(rs,r=>r.name);
   const byProd=PRODUCT_RULES.map(p=>({label:p.prod,rows:rs.filter(r=>r.prod===p.prod)})).filter(g=>g.rows.length>0);
 
-  stack(byAgent,"c2","b2");
   stack(byProd,"c3","b3");
 
-  renderTable(byProd,"mprod","Produk");
-  renderTable(byAgent,"magent","Agen");
+  renderRekap(byProd,"mfull",true);
+  renderRekap(byProd,"mprod",false);
 }
 
-function renderTable(groups,id,firstLabel){
-  const colTot=sumC(groups.flatMap(g=>g.rows));
-  const allR=groups.flatMap(g=>g.rows);
-  $(id).innerHTML=`<thead><tr><th>${firstLabel}</th><th>Total Data</th><th>Utilized</th><th>Attempt</th><th>Connected</th><th>Contacted</th><th>Follow Up</th><th>Deal</th>${CODES.map(([c,n])=>`<th title="${esc(n)}">${c}</th>`).join("")}</tr></thead><tbody>`+
-    groups.map(g=>{
-      const m=sumC(g.rows),fu=m[501]+m[502],dl=m[601];
-      return `<tr><td><b>${esc(g.label)}</b></td><td>${fi(sumF(g.rows,"campTot"))}</td><td>${fi(sumF(g.rows,"util"))}</td><td>${fi(sumF(g.rows,"att"))}</td><td>${fi(sumF(g.rows,"conn"))}</td><td>${fi(sumF(g.rows,"cont"))}</td><td>${fi(fu)}</td><td><b>${fi(dl)}</b></td>${CODES.map(([c])=>`<td>${m[c]?fi(m[c]):"·"}</td>`).join("")}</tr>`;
-    }).join("")+
-    `<tr class="tot"><td>Total</td><td>${fi(sumF(allR,"campTot"))}</td><td>${fi(sumF(allR,"util"))}</td><td>${fi(sumF(allR,"att"))}</td><td>${fi(sumF(allR,"conn"))}</td><td>${fi(sumF(allR,"cont"))}</td><td>${fi(colTot[501]+colTot[502])}</td><td>${fi(colTot[601])}</td>${CODES.map(([c])=>`<td>${fi(colTot[c])}</td>`).join("")}</tr></tbody>`;
+/* ---- Struktur header APR: Connected = Y (Contacted) + N (kode tidak terkontak).
+   Kalau susunan di APR berbeda, ubah daftar kode di bawah ini. ---- */
+const MAP_N=[101,102,201,202,203,204];
+const MAP_OUT=[
+  {t:"Not Interested (3xx)",c:[301,302,303,304,305,306,307]},
+  {t:"Not Qualified (4xx)",c:[401,402,403,404]},
+  {t:"Follow Up (5xx)",c:[501,502]},
+  {t:"Deal (6xx)",c:[601]}
+];
+
+/* Kolom kode yang totalnya 0 (tidak ada yang memilih) tidak ditampilkan. Ikut filter produk. */
+function visCodes(t){
+  const nz=k=>t[k]>0;
+  return {N:MAP_N.filter(nz),OUT:MAP_OUT.map(g=>({t:g.t,c:g.c.filter(nz)})).filter(g=>g.c.length)};
+}
+
+function renderRekap(groups,id,full){
+  const mkRow=(label,rows)=>{const t=sumC(rows);return {label,tot:sumF(rows,"campTot"),ut:sumF(rows,"util"),att:sumF(rows,"att"),conn:sumF(rows,"conn"),cont:sumF(rows,"cont"),fu:t[501]+t[502],dl:t[601],t}};
+  const list=groups.map(g=>mkRow(g.label,g.rows)),all=mkRow("Total",groups.flatMap(g=>g.rows));
+  const V=visCodes(all.t),N=V.N,outCodes=V.OUT.flatMap(g=>g.c);
+  const hd=c=>`<th title="${esc(NAME[c])}">${c}<small>${esc(NAME[c])}</small></th>`;
+  const cell=(r,k)=>`<td>${r.t[k]?fi(r.t[k]):"·"}</td>`;
+  const front=full?[["Total Data","tot"],["Utilized","ut"],["Attempt","att"],["Connected","conn"],["Contacted","cont"],["Follow Up","fu"],["Deal","dl"]]
+                  :[["Connected","conn"],["Contacted","cont"]];
+  const row=(r,cls)=>`<tr class="${cls}"><td>${cls?"":"<b>"}${esc(r.label)}${cls?"":"</b>"}</td>${front.map(([,k])=>k==="dl"?`<td><b>${fi(r[k])}</b></td>`:`<td>${fi(r[k])}</td>`).join("")}${N.map(k=>cell(r,k)).join("")}${outCodes.map(k=>cell(r,k)).join("")}</tr>`;
+  $(id).innerHTML=`<thead>
+    <tr><th rowspan="3" class="l">Produk</th>${front.map(([t])=>`<th rowspan="3">${t}</th>`).join("")}${N.length?`<th colspan="${N.length}" class="g1">Connected</th>`:""}${outCodes.length?`<th colspan="${outCodes.length}" class="g1">Contacted (Y)</th>`:""}</tr>
+    <tr>${N.length?`<th colspan="${N.length}" class="g2">N · Not Contacted</th>`:""}${V.OUT.map(g=>`<th colspan="${g.c.length}" class="g2">${g.t}</th>`).join("")}</tr>
+    <tr>${N.map(hd).join("")}${outCodes.map(hd).join("")}</tr></thead><tbody>`+
+    list.map(r=>row(r,"")).join("")+row(all,"tot")+`</tbody>`;
 }
 
 function pick(c){SEL=SEL===c?null:c;render()}
 function drill(rs){
   const el=$("drill");if(SEL==null){el.classList.add("hide");return}
-  const x=rs.filter(r=>r.codes[SEL]>0).sort((a,b)=>b.codes[SEL]-a.codes[SEL]);
+  const m=new Map();
+  rs.forEach(r=>{if(r.codes[SEL]>0){const k=r.prod;if(!m.has(k))m.set(k,{prod:k,n:0});m.get(k).n+=r.codes[SEL]}});
+  const x=[...m.values()].sort((a,b)=>b.n-a.n);
   el.classList.remove("hide");
-  el.innerHTML=`<b>Rincian Kode ${SEL} – ${esc(NAME[SEL])}</b><div class="tw" style="margin-top:.4rem"><table><thead><tr><th>Produk</th><th>Agen</th><th>Baris Excel</th><th>Jumlah</th></tr></thead><tbody>`+
-    (x.map(r=>`<tr><td class="l">${esc(r.prod)}</td><td class="l">${esc(r.name)}</td><td>${r.row}</td><td><b>${fi(r.codes[SEL])}</b></td></tr>`).join("")||`<tr><td class="l" colspan="4">Tidak ada data.</td></tr>`)+
-    `<tr class="tot"><td class="l" colspan="3">Total</td><td>${fi(x.reduce((s,r)=>s+r.codes[SEL],0))}</td></tr></tbody></table></div>`;
+  el.innerHTML=`<b>Rincian Kode ${SEL} – ${esc(NAME[SEL])}</b><div class="tw" style="margin-top:.4rem"><table><thead><tr><th>Produk</th><th>Jumlah</th></tr></thead><tbody>`+
+    (x.map(r=>`<tr><td class="l">${esc(r.prod)}</td><td><b>${fi(r.n)}</b></td></tr>`).join("")||`<tr><td class="l" colspan="2">Tidak ada data.</td></tr>`)+
+    `<tr class="tot"><td class="l">Total</td><td>${fi(x.reduce((s,r)=>s+r.n,0))}</td></tr></tbody></table></div>`;
 }
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
@@ -557,7 +571,6 @@ function show(buf,name){
     const data=parse(buf);
     D=data;AN=anomalies(D.included);SEL=null;$("fname").textContent=name;
     const opt=(a,t)=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
-    $("fa").innerHTML=opt([...new Set(D.included.map(r=>r.name))].sort(),"Semua Agen");
     $("fg").innerHTML=opt(PRODUCT_RULES.map(p=>p.prod),"Semua Produk");
     $("out").classList.remove("hide");render();return true;
   }catch(e){fail(e.message);return false}
@@ -655,8 +668,8 @@ $("savebtn").onclick=()=>{
   push(LAST.buf,LAST.name);
 };
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)upload(f)};
-$("fa").onchange=$("fg").onchange=()=>render();
-$("reset").onclick=()=>{$("fa").value="";$("fg").value="";SEL=null;render()};
+$("fg").onchange=()=>render();
+$("reset").onclick=()=>{$("fg").value="";SEL=null;render()};
 const dz=$("drop");
 dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};dz.ondragleave=()=>dz.classList.remove("on");
 dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
