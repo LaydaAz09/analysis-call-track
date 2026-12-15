@@ -129,7 +129,7 @@ table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
     <button type="button" id="asAdmin"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><b>Admin</b><span>Upload dan ubah data. Perlu username dan password.</span></button>
     <button type="button" id="asView"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Pelihat</b><span>Lihat dashboard dengan data terakhir. Tanpa password.</span></button>
   </div>
-  <form id="lf" class="hide"> 
+  <form id="lf" class="hide">
     <b class="lj">Login Admin</b>
     <input id="user" required autocomplete="username" placeholder="Username" aria-label="Username">
     <div class="pw"><input id="pass" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="button" id="eye" aria-label="Tampilkan password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -212,7 +212,7 @@ table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
     <div id="tab3" class="pane hide">
       <div class="card">
         <h2>Rincian per Produk</h2>
-        <p class="sub">Connected terdiri dari Y (Contacted) dan N (kode tidak terkontak). Kode yang tidak ada yang memilih tidak ditampilkan.</p>
+        <p class="sub">Connected terdiri dari Y (Contacted) dan N (kode tidak terkontak). Kode yang tidak ada berarti tidak memiliki values.</p>
         <div class="tw"><table id="mprod" class="mp"></table></div>
       </div>
     </div>
