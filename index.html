@@ -221,7 +221,7 @@ table.heat td.nm{background:#fff;border:0;border-bottom:1px solid var(--line)}
     <div><b id="fname">Pilih file APR (.xlsx)</b><span>Klik atau tarik file Excel APR ke sini.</span></div>
   </label>
   <div class="fab"><form id="tf" class="hide"><label>Token GitHub<input id="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label><div id="tokErr" style="color:#D93025;font-size:.85rem;margin:-.2rem 0 .6rem;min-height:0"></div><button type="submit" id="tokOk">Simpan token</button><button type="button" id="tokNo" style="background:none;color:#5E7568;margin-top:.3rem">Batal</button></form><span id="ghs"></span><div><button type="button" id="savebtn">☁️ Simpan ke Server</button><button type="button" id="ghbtn">🔑 Token</button><button type="button" id="outbtn">🚪 Keluar</button></div></div>
-  
+
   <div id="err" class="an hi hide" style="margin-top:.7rem"></div>
 
   <div id="out" class="hide">
@@ -357,8 +357,8 @@ table.heat td.nm{background:#fff;border:0;border-bottom:1px solid var(--line)}
       </div>
 
       <div class="card">
-        <h2>Baris yang Dikecualikan Sesuai Mapping</h2>
-        <p class="sub">Baris-baris berikut tidak masuk hitungan 37.871 / 19.541 sesuai mapping gambar.</p>
+        <h2>Baris yang Dikecualikan / Belum Ter-mapping</h2>
+        <p class="sub">Baris dikecualikan sesuai mapping, dan campaign yang namanya belum ada di PRODUCT_RULES (tidak masuk hitungan produk).</p>
         <div id="exclList"></div>
       </div>
     </div>
@@ -393,6 +393,8 @@ const clean=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
 const norm=s=>clean(s).toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* Mapping campaign -> produk. Nama campaign ditulis huruf kecil.
+   Campaign yang belum ada di sini TIDAK dihitung, tapi ditampilkan di daftar "Belum ter-mapping". */
 const PRODUCT_RULES=[
   {
     prod:"Ketersambungan Bale Syariah",
@@ -443,7 +445,7 @@ function matchProduct(campRaw){
   for(const p of PRODUCT_RULES){
     if(p.campaigns.includes(cn))return p;
   }
-  return {prod:clean(campRaw)||"Lainnya",excludeAgents:[],note:""};
+  return null; // belum ter-mapping
 }
 
 let D=null,CH={},SEL=null,AN=[];
@@ -462,45 +464,38 @@ function parse(buf){
     return o;
   };
 
-  let hdr="",pend=[],allRows=[],included=[],excluded=[];
-  const flush=(campName,list)=>{
-    const rule=matchProduct(campName);
-    list.forEach(a=>{
-      a.camp=campName;
+  const included=[],excluded=[],unmapped=[],allRows=[];
+  let camp="",prevHdr=false;
+
+  for(let i=9;i<rows.length;i++){
+    const r=rows[i]||[],nm=clean(r[0]);
+    if(!nm)continue;                       // baris legend / kosong: lewati
+    const isNumC=r[C.campTot]!=null&&!isNaN(parseFloat(r[C.campTot]));
+    if(!isNumC){
+      // Deretan baris tanpa angka: yang PERTAMA = nama campaign, sisanya = leader / SPV / TL
+      if(!prevHdr)camp=nm;
+      prevHdr=true;continue;
+    }
+    prevHdr=false;
+    if(/^grand total/i.test(nm))break;
+    if(/^total\s/i.test(nm))continue;      // subtotal leader & campaign: jangan dihitung lagi
+
+    const a=mk(r,i+1,nm,camp),rule=matchProduct(camp);
+    if(!rule){
+      a.prod="(belum ter-mapping)";
+      a.exclReason="Campaign belum ada di PRODUCT_RULES";
+      unmapped.push(a);
+    }else{
       a.prod=rule.prod;
       if(rule.excludeAgents.includes(norm(a.name))){
         a.exclReason=rule.note||"Dikecualikan sesuai mapping";
         excluded.push(a);
-      }else{
-        included.push(a);
-      }
-      allRows.push(a);
-    });
-  };
-
-  for(let i=9;i<rows.length;i++){
-    const r=rows[i]||[],nm=clean(r[0]);
-    if(!nm)continue;
-    const isNumC=r[C.campTot]!=null&&!isNaN(parseFloat(r[C.campTot]));
-    if(!isNumC){
-      if(pend.length&&hdr){flush(hdr,pend);pend=[]}
-      hdr=nm;continue;
+      }else included.push(a);
     }
-    if(/^grand total/i.test(nm)){
-      if(pend.length&&hdr){flush(hdr,pend);pend=[]}
-      break;
-    }
-    const isSubTot=/^total\s+/i.test(nm)||(hdr&&norm(nm)===norm(hdr));
-    if(isSubTot){
-      const camp=/^total\s+/i.test(nm)?clean(nm.replace(/^total\s+/i,"")):hdr;
-      flush(camp,pend);
-      pend=[];hdr="";continue;
-    }
-    pend.push(mk(r,i+1,nm,hdr));
+    allRows.push(a);
   }
-  if(pend.length&&hdr){flush(hdr,pend);pend=[]}
-  if(!included.length)throw new Error("Tidak ada data yang terbaca.");
-  return {included,excluded,allRows};
+  if(!included.length)throw new Error("Tidak ada data yang terbaca. Cek apakah nama campaign sudah ada di PRODUCT_RULES.");
+  return {included,excluded,unmapped,allRows};
 }
 
 const sumC=rs=>{const t={};CODES.forEach(([c])=>t[c]=rs.reduce((s,r)=>s+r.codes[c],0));return t};
@@ -537,7 +532,11 @@ function render(){
   const cats=GR.map((g,i)=>({g,v:grpSum(T,i)})).sort((a,b)=>b.v-a.v),mx=cats[0].v;
   $("cats").innerHTML=cats.map(x=>bar(x.g[0],"",x.v,mx,x.g[1],pct(totOut?x.v/totOut:NaN))).join("");
 
-  $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("");
+  /* baris dikecualikan + campaign yang belum ter-mapping */
+  const um=new Map();
+  (D.unmapped||[]).forEach(x=>{const m=um.get(x.camp)||{camp:x.camp,tot:0,ut:0};m.tot+=x.campTot;m.ut+=x.util;um.set(x.camp,m)});
+  $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("")+
+    (um.size?`<div class="an hi"><b>Campaign belum ter-mapping (${um.size})</b><span>${[...um.values()].map(m=>`${esc(m.camp)}: ${fi(m.tot)} data / ${fi(m.ut)} utilized`).join("<br>")}</span></div>`:"");
 
   $("tcode").innerHTML=`<thead><tr><th>Kode</th><th class="l">Status</th><th>Jumlah</th><th>Porsi</th><th class="l">Kategori</th></tr></thead><tbody>`+
     CODES.filter(([c])=>T[c]>0).map(([c,n])=>`<tr class="k ${SEL===c?"sel":""}" onclick="pick(${c})"><td><b>${c}</b></td><td class="l">${n}</td><td><b>${fi(T[c])}</b></td><td>${pct(totOut?T[c]/totOut:NaN)}</td><td class="l"><span class="tag" style="background:${GR[gi(c)][1]}55;color:#08170F">${GR[gi(c)][0]}</span></td></tr>`).join("")+
@@ -835,6 +834,10 @@ function renderAnalisis(){
   dq.push(`<div class="note">⚠️ Total ${fi(g.att)} attempt dapat mencakup panggilan berulang pada nasabah yang sama. Maka <b>Connected / Attempt</b> (${pct(g.att?g.conn/g.att:NaN)}) bukan berarti ${pct(g.att?g.conn/g.att:NaN)} nasabah unik berhasil tersambung. Untuk menilai reach yang sesungguhnya, diperlukan <em>unique connected customer</em>.</div>`);
   const odd=L.filter(s=>s.cont>s.conn);
   if(odd.length)dq.unshift(`<div class="note hi">⚠️ Contacted lebih besar dari Connected pada: <b>${odd.map(s=>esc(s.cfg.title)).join(", ")}</b>. Keduanya tidak boleh dianggap funnel yang sama sebelum definisinya dicek.</div>`);
+  if(D.unmapped&&D.unmapped.length){
+    const ut=D.unmapped.reduce((a,x)=>a+x.util,0),tt=D.unmapped.reduce((a,x)=>a+x.campTot,0);
+    dq.unshift(`<div class="note hi">⚠️ ${fi(D.unmapped.length)} baris agent dari campaign yang belum ter-mapping (${fi(tt)} data / ${fi(ut)} utilized) tidak ikut dihitung. Daftarnya ada di bagian paling bawah tab ini. Tambahkan ke <b>PRODUCT_RULES</b> bila perlu.</div>`);
+  }
   $("dq").innerHTML=dq.join("");
 }
 
