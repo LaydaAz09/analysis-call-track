@@ -119,6 +119,79 @@ table.mp th.g2{background:#17844C}
 table.mp th small{display:block;font-weight:400;font-size:.66rem;color:#DDF1E4;text-transform:none;margin-top:.2rem;line-height:1.25}
 table.mp td{border:2px solid #9DB9A9;text-align:center}
 table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
+
+/* ---- Analisis gaya dokumen Analisa Data Outbound ---- */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.phead{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+.pnum{width:30px;height:30px;border-radius:50%;background:var(--dark);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.phead h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--dark)}
+.bdg{font-size:.72rem;font-weight:700;padding:.15rem .65rem;border-radius:99px}
+.bdg.warn{background:var(--amber);color:#7A5A00;border:1px solid #EBD38A}
+.bdg.good{background:var(--mint);color:var(--dark);border:1px solid #93CFAF}
+.bdg.bad{background:var(--redbg);color:#9B1C14;border:1px solid #F3B5B1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:.9rem}
+.tile{background:#F7FBF9;border:1px solid var(--line);border-radius:12px;padding:.6rem .85rem}
+.tile b{display:block;font-size:1.4rem;font-weight:800;color:var(--dark);line-height:1.2}
+.tile small{color:var(--muted);font-weight:700;font-size:.72rem}
+.blk{border-left:4px solid var(--mid);background:#F7FBF9;border-radius:10px;padding:.6rem .85rem;margin-bottom:.5rem;font-size:.86rem}
+.blk strong{display:block;color:var(--dark);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.1rem}
+.blk.s{border-color:var(--accent)}
+.blk.p{border-color:var(--dark);background:var(--mint)}
+table.tx th,table.tx td{text-align:left;white-space:normal;vertical-align:top}
+table.tx th{position:static}
+.pri{display:inline-block;padding:.12rem .6rem;border-radius:99px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.pri.p1{background:#D93025;color:#fff}.pri.p2{background:#F2B83B;color:#14291D}.pri.p3{background:#5F6B7A;color:#fff}
+.concl{border-radius:16px;padding:1.3rem 1.5rem;color:#fff;background:linear-gradient(120deg,#084225,#117341);margin-bottom:1rem}
+.concl h2{margin:0 0 .5rem;color:#fff;font-size:1.05rem}
+.concl p{margin:.4rem 0;font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.8rem}
+.flow span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:.25rem .8rem;font-weight:700;font-size:.85rem}
+.flow i{font-style:normal;opacity:.8}
+.note{border-left:4px solid var(--accent);background:var(--amber);border-radius:10px;padding:.75rem .95rem;margin-bottom:.65rem;font-size:.88rem}
+.note.hi{border-color:var(--red);background:var(--redbg)}
+
+/* ---- tampilan visual tab Analisis ---- */
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:.2rem 0 .6rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.3rem}
+.legend .g{background:#CDEBD8}.legend .a{background:#FFEFC2}.legend .r{background:#F9D0CC}
+.jump{display:flex;gap:.4rem;flex-wrap:wrap}
+.jump button{font:inherit;font-size:.8rem;font-weight:700;color:var(--dark);background:var(--mint);border:1px solid #93CFAF;border-radius:99px;padding:.3rem .8rem;cursor:pointer}
+.jump button:hover{background:#d8efe1}
+.sech{margin:1.4rem 0 .6rem;font-size:1.1rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:.5rem}
+.sech small{font-weight:500;color:var(--muted);font-size:.82rem}
+table.heat th,table.heat td{text-align:center;vertical-align:middle;white-space:normal}
+table.heat td:first-child,table.heat th:first-child{text-align:left}
+table.heat td{font-weight:700;border:2px solid #fff}
+.h-g{background:#CDEBD8;color:#0B5A34}.h-a{background:#FFEFC2;color:#7A5A00}.h-r{background:#F9D0CC;color:#9B1C14}.h-n{background:#EEF2F0;color:var(--muted)}
+table.heat td.nm{background:#fff;border:0;border-bottom:1px solid var(--line)}
+.gist{background:#F7FBF9;border:1px solid var(--line);border-radius:12px;padding:.55rem .85rem;margin-bottom:.8rem;font-weight:700;color:var(--ink);font-size:.92rem}
+.pbody{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:1.1rem;align-items:start}
+@media(max-width:900px){.pbody{grid-template-columns:1fr}}
+.fsub{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.3rem}
+.frow{display:grid;grid-template-columns:78px 1fr 120px;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.8rem}
+.frow>span{font-weight:700}
+.frow .tr{background:#DCE6E0;border-radius:6px;height:18px;overflow:hidden}.frow .tr div{height:100%}
+.frow .v{text-align:right;font-weight:800}.frow .v small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;line-height:1.2}
+.fnote{font-size:.76rem;color:var(--muted);margin-top:.5rem}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:#F7FBF9;border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem}
+.lane h4{margin:0 0 .15rem;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.lane>small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:.6rem}
+.lcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--mid);border-radius:10px;padding:.55rem .7rem;margin-bottom:.5rem;font-size:.84rem}
+.lane.l1 .lcard{border-left-color:#D93025}.lane.l2 .lcard{border-left-color:#F2B83B}.lane.l3 .lcard{border-left-color:#5F6B7A}
+.lcard b{display:block}.lcard em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--dark);background:var(--mint);border-radius:99px;padding:.05rem .5rem;display:inline-block;margin:.15rem 0}
+.gantt{display:grid;grid-template-columns:minmax(260px,2.2fr) repeat(4,1fr);min-width:720px;font-size:.84rem}
+.gh{background:#0B5A34;color:#fff;font-weight:700;text-align:center;padding:.45rem .3rem;border:2px solid rgba(255,255,255,.6)}
+.gh:first-child{text-align:left}
+.gd{padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+.gd b{display:block}.gd small{display:block;color:var(--muted);font-size:.74rem;margin-top:.15rem}
+.gc{border-bottom:1px solid var(--line);border-left:1px dashed var(--line)}
+.gbar{z-index:1;align-self:center;margin:0 .25rem;background:linear-gradient(90deg,#17844C,#2F9E68);color:#fff;font-weight:700;font-size:.75rem;border-radius:99px;padding:.3rem .6rem;text-align:center}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.kg{background:#F7FBF9;border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+.kg h4{margin:0 0 .45rem;font-size:.95rem;color:var(--dark)}
+.kg div{font-size:.84rem;margin-bottom:.4rem}.kg div b{display:block}.kg div span{color:var(--muted);font-size:.78rem}
 </style>
 </head>
 <body>
@@ -164,7 +237,7 @@ table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
       <button type="button" class="tab" data-t="tab1">Detail kode</button>
       <button type="button" class="tab" data-t="tab2">Bandingkan produk</button>
       <button type="button" class="tab" data-t="tab3">Rincian</button>
-      <button type="button" class="tab" data-t="tab4">Temuan</button>
+      <button type="button" class="tab" data-t="tab4">Analisis</button>
     </div>
 
     <div id="tab0" class="pane">
@@ -219,10 +292,70 @@ table.mp td:first-child{text-align:left;white-space:normal;min-width:190px}
 
     <div id="tab4" class="pane hide">
       <div class="card">
-        <h2>Temuan Pola Data &amp; Penyebabnya</h2>
-        <p class="sub">Analisa kenapa pola angka tersebut muncul berdasarkan rincian per produk &amp; sistem APR.</p>
-        <div id="anom"></div>
+        <h2>Analisis Outbound per Produk</h2>
+        <p class="sub">Baca dari atas ke bawah: gambaran cepat → detail tiap produk → urutan prioritas → rencana 30 hari. Semua angka dan warna berasal dari file APR yang dimuat.</p>
+        <div class="legend"><span><i class="g"></i>Relatif terbaik</span><span><i class="a"></i>Perlu perhatian</span><span><i class="r"></i>Bermasalah / terendah</span><span><i style="background:#EEF2F0"></i>Tidak ada data</span></div>
+        <div class="jump"><button type="button" data-j="s0">Gambaran cepat</button><button type="button" data-j="s4">4 · Per produk</button><button type="button" data-j="s5">5 · Prioritas</button><button type="button" data-j="s6">6 · Action plan</button><button type="button" data-j="s7">7 · Catatan data</button><button type="button" data-j="s8">Kesimpulan</button></div>
       </div>
+
+      <div class="card" id="s0">
+        <h2>Gambaran cepat: produk mana yang perlu perhatian?</h2>
+        <p class="sub">Tiap kolom adalah satu tahap funnel. Hijau = paling baik dibanding produk lain, merah = paling lemah. Utilization memakai batas tetap (hijau ≥ 90%, kuning ≥ 60%).</p>
+        <div class="tw" style="max-height:none"><table id="heat" class="tx heat"></table></div>
+        <div class="fnote">Attempt per Utilized hanya menunjukkan seberapa sering satu data ditelepon, jadi tidak diberi warna baik/buruk.</div>
+        <div class="ch" id="b4" style="margin-top:1rem"><canvas id="c4"></canvas></div>
+      </div>
+
+      <h2 class="sech" id="s4">4. Analisis mendalam by product <small>Analisis → Strategi → Prioritas</small></h2>
+      <div id="pa"></div>
+
+      <div class="card" id="s5">
+        <h2>5. Strategic Priority berdasarkan hasil analisis</h2>
+        <p class="sub">Kerjakan dari kolom paling kiri. Penempatan produk ditentukan otomatis dari kondisi datanya.</p>
+        <div class="lanes" id="lanes"></div>
+      </div>
+
+      <div class="card" id="s6">
+        <h2>6. Action Plan 30 Hari</h2>
+        <p class="sub">Batang hijau menunjukkan minggu pelaksanaan. PIC dan output monitoring ada di bawah tiap kegiatan.</p>
+        <div class="tw" style="max-height:none"><div class="gantt" id="gantt"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>KPI monitoring lanjutan yang direkomendasikan</h2>
+        <p class="sub">Dikelompokkan menurut pertanyaan yang dijawab.</p>
+        <div class="kgrid">
+          <div class="kg"><h4>🎯 Seberapa luas jangkauan?</h4>
+            <div><b>Database Utilization Rate</b><span>Mengukur jangkauan database</span></div>
+            <div><b>Unique Contact Rate</b><span>Menilai efektivitas menghubungi nasabah unik</span></div></div>
+          <div class="kg"><h4>⚙️ Seberapa efisien?</h4>
+            <div><b>Attempt per Contacted</b><span>Menilai intensitas panggilan terhadap hasil kontak</span></div>
+            <div><b>Cost per Qualified Lead / Deal</b><span>Menilai efisiensi biaya campaign</span></div></div>
+          <div class="kg"><h4>⭐ Seberapa berkualitas?</h4>
+            <div><b>Qualified Lead Rate</b><span>Mengukur kualitas minat produk</span></div>
+            <div><b>Deal per Contacted</b><span>Mengukur efektivitas penawaran</span></div></div>
+          <div class="kg"><h4>✅ Seberapa nyata hasilnya?</h4>
+            <div><b>Follow Up SLA</b><span>Memastikan tindak lanjut tepat waktu</span></div>
+            <div><b>Deal-to-Realization Rate</b><span>Mengukur kontribusi bisnis sebenarnya</span></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="s7">
+        <h2>7. Catatan penting terkait kualitas data</h2>
+        <p class="sub">Disarankan dicek ulang sebelum analisis dijadikan keputusan final.</p>
+        <div id="dq"></div>
+        <div class="note">⚠️ Perlu pengecekan ulang struktur laporan. Pada laporan 15 Des 2026 terdapat kolom tambahan berjudul <b>Connected (221)</b> dan <b>Contacted (Y) (2.695)</b> setelah kolom Deal, tetapi definisi dan pemetaannya tidak jelas. Angka Contacted (Y) 2.695 bahkan lebih besar daripada Connected utama 2.567, sehingga keduanya tidak boleh langsung digabung atau dianggap sebagai funnel yang sama.</div>
+        <div class="note">ℹ️ Tidak terdapat tanggal pelaksanaan, durasi campaign, target deal tiap produk, nilai nominal, atau data realisasi. Karena itu, hasil ini merupakan <b>evaluasi efektivitas aktivitas dan status deal</b>, belum analisis lengkap profitabilitas ataupun pencapaian target bisnis.</div>
+      </div>
+
+      <div class="concl" id="s8">
+        <h2>Kesimpulan untuk Direksi</h2>
+        <p><b>Outbound Telemarketing BSN perlu beralih dari pendekatan berbasis volume panggilan menjadi pengelolaan campaign berbasis kualitas database, efektivitas kontak, dan realisasi hasil.</b></p>
+        <p>Prioritas utama adalah memperluas coverage database Bale Syariah, mempertahankan efektivitas deal ETB ONE dengan intensitas panggilan yang lebih efisien, serta memperbaiki conversion campaign Refinancing dan Cicil Emas.</p>
+        <p>Pengukuran kinerja harus berbasis funnel yang jelas, dengan masing-masing status memiliki definisi dan bukti yang dapat diaudit:</p>
+        <div class="flow"><span>Data</span><i>→</i><span>Utilized</span><i>→</i><span>Unique Connected</span><i>→</i><span>Contacted</span><i>→</i><span>Qualified</span><i>→</i><span>Deal</span><i>→</i><span>Realized</span></div>
+      </div>
+
       <div class="card">
         <h2>Baris yang Dikecualikan Sesuai Mapping</h2>
         <p class="sub">Baris-baris berikut tidak masuk hitungan 37.871 / 19.541 sesuai mapping gambar.</p>
@@ -375,60 +508,6 @@ const sumF=(rs,k)=>rs.reduce((s,r)=>s+r[k],0);
 const view=()=>{const p=$("fg").value;return D.included.filter(r=>!p||r.prod===p)};
 const grpSum=(t,g)=>CODES.filter(([c])=>gi(c)===g).reduce((s,[c])=>s+t[c],0);
 
-function anomalies(R){
-  const A=[],T=sumC(R),conn=sumF(R,"conn"),cont=sumF(R,"cont");
-  const add=(l,t,d,why)=>A.push({l,t,d,why});
-
-  // Kontribusi per campaign untuk penjelasan penyebab
-  const camps=[...new Set(R.map(r=>r.prod))];
-  const cStats=camps.map(n=>{
-    const sub=R.filter(r=>r.prod===n),sc=sumC(sub);
-    return {name:n,conn:sumF(sub,"conn"),cont:sumF(sub,"cont"),c101:sc[101],c102:sc[102],c201:sc[201],c202:sc[202],c203:sc[203],c204:sc[204]};
-  });
-
-  const n2=[201,202,203,204].reduce((s,c)=>s+T[c],0);
-  if(conn&&n2/conn>.4){
-    add("hi",
-      "Connected didominasi status 2xx (bukan percakapan nyata)",
-      `${fi(n2)} dari ${fi(conn)} connected (${pct(n2/conn)}) berupa kode 2xx (tidak diangkat / nada sibuk / mailbox / tidak terjangkau). Yang benar-benar terkontak hanya ${fi(cont)}.`,
-      `Selisih Connected dan Contacted dijabarkan per produk di tabel bawah. Dugaan (perlu dicek ke tim dialer): panggilan yang sudah berdering atau masuk mailbox ikut dihitung Connected.`
-    );
-    const br=(nm,x,cls)=>{const t=sumC(x),cn=sumF(x,"conn"),ct=sumF(x,"cont");return `<tr class="${cls}"><td>${esc(nm)}</td><td>${fi(cn)}</td><td>${fi(ct)}</td><td><b>${fi(cn-ct)}</b></td><td><b>${pct(cn?(cn-ct)/cn:NaN)}</b></td>${[201,202,203,204].map(c=>`<td>${fi(t[c])}</td>`).join("")}</tr>`};
-    const rasio=x=>{const c=sumF(x,"conn");return c?(c-sumF(x,"cont"))/c:0};
-    const urut=camps.map(n=>R.filter(r=>r.prod===n)).filter(x=>rasio(x)>rasio(R)).sort((x,y)=>(sumF(y,"conn")-sumF(y,"cont"))-(sumF(x,"conn")-sumF(x,"cont")));
-    A[A.length-1].tbl=`<div class="tw" style="max-height:none;margin-top:.6rem;background:#fff"><table><thead><tr><th>Produk</th><th>Connected</th><th>Contacted</th><th>Selisih</th><th>% Selisih</th><th>201 No answer</th><th>202 Busy</th><th>203 Mailbox</th><th>204 Unreachable</th></tr></thead><tbody>${urut.map(x=>br(x[0].prod,x,"")).join("")}${br("Rata-rata semua produk (total)",R,"tot")}</tbody></table></div><span style="margin-top:.4rem">Selisih = Connected − Contacted. Yang ditampilkan hanya produk dengan % selisih di atas rata-rata. Ini tanda untuk dicek, bukan bukti kesalahan.</span>`;
-  }
-
-  if(T[202]>10*(T[201]+1)){
-    const top202=[...cStats].sort((a,b)=>b.c202-a.c202).slice(0,3).map(x=>`${x.name} (${fi(x.c202)})`).join(", ");
-    add("hi",
-      "Kode 202 (Nada sibuk) jauh lebih tinggi dari 201 (Tidak diangkat)",
-      `202 = ${fi(T[202])} vs 201 = ${fi(T[201])} (plus 203 Mailbox = ${fi(T[203])}, 204 Tidak terjangkau = ${fi(T[204])}).`,
-      `Kode 201 hampir tidak dipakai, sedangkan 202 dominan (terbanyak di produk: ${top202}). Ini terjadi karena kebiasaan memilih disposition 202 saat panggilan tidak tersambung/direject nasabah, atau auto-mapping dialer memetakan panggilan tak terjawab ke kode 202.`
-    );
-  }
-
-  if(T[102]>5*(T[101]+1)||T[101]>5*(T[102]+1)){
-    const f102=cStats.filter(x=>x.c102>0).sort((a,b)=>b.c102-a.c102).slice(0,2).map(x=>`${x.name} (${fi(x.c102)})`).join(" & ");
-    const f101=cStats.filter(x=>x.c101>0).sort((a,b)=>b.c101-a.c101).slice(0,2).map(x=>`${x.name} (${fi(x.c101)})`).join(" & ");
-    add("mid",
-      "Pemakaian kode 101 vs 102 tidak merata",
-      `101 (Nomor tidak valid) = ${fi(T[101])} vs 102 (Nomor tidak aktif / tidak terdaftar) = ${fi(T[102])}.`,
-      `Pemilihan kode untuk nomor bermasalah berbeda antar produk: ${f102||"-"} hampir selalu memakai 102, sedangkan ${f101||"-"} lebih sering memilih 101. Keduanya sama-sama berarti nomor gagal dihubungi.`
-    );
-  }
-
-  const never=CODES.filter(([c])=>T[c]===0).map(([c])=>`${c} (${NAME[c]})`);
-  if(never.length){
-    add("lo",
-      "Kode status dengan jumlah 0",
-      never.join(", "),
-      `Tidak ada satupun nasabah yang masuk kategori penolakan/kendala spesifik ini pada periode data, atau pemilihan kode cenderung memakai kode umum (seperti 302 Harga/bunga tidak cocok atau 402 Data tidak sesuai).`
-    );
-  }
-  return A;
-}
-
 function mkChart(id,cfg){if(CH[id])CH[id].destroy();CH[id]=new Chart($(id),cfg)}
 
 function render(){
@@ -458,7 +537,6 @@ function render(){
   const cats=GR.map((g,i)=>({g,v:grpSum(T,i)})).sort((a,b)=>b.v-a.v),mx=cats[0].v;
   $("cats").innerHTML=cats.map(x=>bar(x.g[0],"",x.v,mx,x.g[1],pct(totOut?x.v/totOut:NaN))).join("");
 
-  $("anom").innerHTML=AN.map(a=>`<div class="an ${a.l}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span>${a.why?`<div class="why"><strong>Kenapa bisa begini?</strong> ${esc(a.why)}</div>`:""}${a.tbl||""}</div>`).join("");
   $("exclList").innerHTML=D.excluded.map(x=>`<div class="an mid"><b>${esc(x.prod)} (Baris Excel ${x.row})</b><span>Total Data: <b>${fi(x.campTot)}</b> · Utilized: <b>${fi(x.util)}</b> · ${esc(x.exclReason)}</span></div>`).join("");
 
   $("tcode").innerHTML=`<thead><tr><th>Kode</th><th class="l">Status</th><th>Jumlah</th><th>Porsi</th><th class="l">Kategori</th></tr></thead><tbody>`+
@@ -502,6 +580,7 @@ function render(){
 
   renderRekap(byProd,"mfull",true);
   renderRekap(byProd,"mprod",false);
+  renderAnalisis();
 }
 
 /* ---- Struktur header APR: Connected = Y (Contacted) + N (kode tidak terkontak).
@@ -536,6 +615,231 @@ function renderRekap(groups,id,full){
     list.map(r=>row(r,"")).join("")+row(all,"tot")+`</tbody>`;
 }
 
+/* ================= Analisis gaya dokumen Analisa Data Outbound =================
+   Angka dan narasi dibangkitkan dari data APR. Kalimat strategi memakai pustaka aturan di PCFG. */
+const n2=x=>x.toFixed(2).replace(".",",");
+const gStrat=(s,f)=>{const o=[];
+  if(f.lowUtil)o.push("Lakukan segmentasi sisa database, validasi nomor telepon, dan prioritaskan prospek dengan peluang ketersambungan tertinggi.");
+  if(f.noContact)o.push("Verifikasi nomor, kelayakan database, serta sumber prospek bersama Product Owner.");
+  else if(f.noDeal)o.push("Review hasil contacted tanpa deal: alasan penolakan, kesesuaian penawaran, dan kebutuhan nasabah.");
+  else o.push("Pertahankan pendekatan yang menghasilkan deal dan rekonsiliasi deal dengan status proses serta realisasi dari unit terkait.");
+  return o};
+const gPrio=(s,f)=>{const o=[];
+  if(f.lowUtil)o.push("Memperluas coverage database tanpa mengorbankan produktivitas agent.");
+  if(f.noDeal&&s.cont>0)o.push("Cari penyebab <em>conversion gap</em> setelah nasabah berhasil dihubungi.");
+  else if(f.hasDeal)o.push("Tingkatkan produktivitas per attempt dan pastikan deal berlanjut menjadi outcome bisnis yang tervalidasi.");
+  else o.push("Validasi database terlebih dahulu.");
+  return o};
+
+const PCFG={
+ "Ketersambungan Bale Syariah":{title:"Ketersambungan Bale Syariah",
+  tiles:s=>[["Utilized",fi(s.ut)],["Contacted",fi(s.cont)],["Follow Up",fi(s.fu)],["Deal",fi(s.dl)]],
+  strat:[[(s,f)=>f.lowUtil,()=>"Lakukan segmentasi sisa database, validasi nomor telepon, dan prioritaskan prospek dengan peluang ketersambungan tertinggi."],
+         [s=>s.fu>0,s=>`Evaluasi ${fi(s.fu)} status Follow Up untuk memastikan tindak lanjut sesuai jadwal.`]],
+  prio:[[(s,f)=>f.lowUtil,()=>"Memperluas coverage database tanpa mengorbankan produktivitas agent."]]},
+ "BSN Prioritas-Drop Fund":{title:"BSN Prioritas — Drop Fund",
+  tiles:s=>[["Attempt",fi(s.att)],["Contacted",fi(s.cont)],["Deal",fi(s.dl)]],
+  strat:[[(s,f)=>f.noDeal||s.cont/s.tot<.25,()=>"Koordinasi dengan pengelola nasabah Prioritas untuk memperbarui kontak, menentukan jam komunikasi yang sesuai, dan memastikan penawaran relevan dengan kebutuhan nasabah."]],
+  prio:[[(s,f)=>f.noDeal||s.cont/s.tot<.25,()=>"Perbaiki kualitas dan segmentasi prospek sebelum meningkatkan intensitas panggilan."]]},
+ "BSN-Cicil Emas":{title:"BSN — Cicil Emas",
+  tiles:s=>[["Utilization",pct(s.tot?s.ut/s.tot:NaN)],["Contacted",fi(s.cont)],["Deal",fi(s.dl)]],
+  strat:[[(s,f)=>f.noDeal,()=>"Evaluasi respons nasabah terhadap skema Cicil Emas, biaya, tenor, serta alasan belum berminat. Optimalkan jadwal panggilan ulang untuk prospek eligible dan lakukan perbaikan script edukasi produk bersama Product Owner."]],
+  prio:[[(s,f)=>f.noDeal,()=>"Tingkatkan kualitas probing dan ketepatan penawaran, bukan sekadar menambah attempt."]]},
+ "MRF-Refinancing":{title:"MRF — Refinancing",
+  tiles:s=>[["Connected / Attempt",pct(s.att?s.conn/s.att:NaN)],["Contacted / Connected",pct(s.conn?s.cont/s.conn:NaN)],["Deal",fi(s.dl)]],
+  strat:[[(s,f)=>f.noDeal&&s.cont>0,()=>"Fokus pada <em>conversion diagnostic</em>: apakah nasabah tidak membutuhkan refinancing, terdapat kendala persyaratan, nilai manfaat belum cukup menarik, atau diperlukan tindak lanjut dari cabang."]],
+  prio:[[(s,f)=>f.noDeal&&s.cont>0,()=>"Cari penyebab <em>conversion gap</em> setelah nasabah berhasil dihubungi."]]},
+ "RFD Deposito":{title:"RFD Deposito",tiles:null,
+  strat:[[(s,f)=>f.noContact,()=>"Verifikasi nomor, kelayakan database, serta sumber prospek bersama Product Owner. Hindari mengulang pola panggilan yang sama tanpa memperbaiki kualitas data."]],
+  prio:[[(s,f)=>f.noContact,(s,f)=>"Validasi database terlebih dahulu."+(f.small?" Ukuran sampel juga terlalu kecil untuk menyimpulkan performa produk secara umum.":"")]]},
+ "ETB ONE":{title:"ETB ONE",
+  tiles:s=>[["Attempt",fi(s.att)],["Contacted",fi(s.cont)],["Deal",fi(s.dl)],["Deal / Contacted",pct(s.cont?s.dl/s.cont:NaN)]],
+  strat:[[(s,f)=>f.hasDeal,s=>`Pertahankan pendekatan agent dan segmentasi prospek yang terbukti menghasilkan deal, tetapi evaluasi penambahan attempt terhadap kenaikan hasil. Rekonsiliasi ${fi(s.dl)} deal dengan status proses dan realisasi dari unit terkait.`]],
+  prio:[[(s,f)=>f.hasDeal,()=>"Tingkatkan produktivitas per attempt dan pastikan deal berlanjut menjadi outcome bisnis yang tervalidasi."]]},
+ "Complaint to Sell":{title:"Complaint to Sell",tiles:null,sensitive:true,
+  strat:[[()=>true,()=>"Pastikan kebutuhan atau pengaduan nasabah telah ditangani dengan tepat sebelum menawarkan produk. Penawaran hanya dilakukan bila relevan, sesuai izin komunikasi dan ketentuan yang berlaku."]],
+  prio:[[()=>true,()=>"Utamakan penyelesaian masalah nasabah dan kepercayaan, kemudian ukur peluang bisnis secara terpisah."]]}
+};
+
+function prodStats(){
+  const L=PRODUCT_RULES.map(p=>{
+    const rs=D.included.filter(r=>r.prod===p.prod);if(!rs.length)return null;
+    const t=sumC(rs);
+    return {prod:p.prod,tot:sumF(rs,"campTot"),ut:sumF(rs,"util"),att:sumF(rs,"att"),conn:sumF(rs,"conn"),cont:sumF(rs,"cont"),fu:t[501]+t[502],dl:t[601]};
+  }).filter(Boolean);
+  const A=k=>L.reduce((a,s)=>a+s[k],0);
+  const g={maxTot:Math.max(...L.map(s=>s.tot)),maxDl:Math.max(...L.map(s=>s.dl)),avgAU:A("ut")?A("att")/A("ut"):0,att:A("att"),conn:A("conn"),cont:A("cont")};
+  const best=(fn,ok)=>{let b=-1;L.forEach(s=>{if(ok(s))b=Math.max(b,fn(s))});return b};
+  g.bestDeal=best(s=>s.dl/s.cont,s=>s.dl>0&&s.cont>=10);
+  g.bestContact=best(s=>s.conn/s.att,s=>s.att>=100&&s.conn>0);
+  L.forEach(s=>{
+    const rate=s.tot?s.ut/s.tot:0;
+    s.cfg=PCFG[s.prod]||{title:s.prod,tiles:null,strat:[],prio:[]};
+    s.f={rate,unut:s.tot-s.ut,lowUtil:rate<.6&&s.tot-s.ut>=100,fullUtil:rate>=.995,noContact:s.cont===0,noDeal:s.dl===0,hasDeal:s.dl>0,small:s.ut<50,
+      isBestDeal:s.dl>0&&s.cont>=10&&s.dl/s.cont===g.bestDeal,
+      isBestContact:s.att>=100&&s.conn>0&&s.conn/s.att===g.bestContact,
+      maxTot:s.tot===g.maxTot,maxDl:s.dl>0&&s.dl===g.maxDl};
+  });
+  return {L,g};
+}
+
+function badgeOf(s){
+  const f=s.f;
+  if(f.small&&f.noContact)return["Review sebelum dilanjutkan","bad"];
+  if(s.cfg.sensitive)return["Butuh evaluasi pendekatan","warn"];
+  if(f.isBestDeal)return["Konversi terbaik dari contacted","good"];
+  if(f.hasDeal&&f.lowUtil)return["Perlu optimasi database","warn"];
+  if(f.noDeal&&s.cont>0&&f.isBestContact)return["Efektivitas kontak tertinggi","good"];
+  if(f.noDeal&&f.fullUtil)return["Evaluasi efektivitas penawaran","warn"];
+  if(f.noDeal&&s.cont>0)return["Potensi optimasi campaign","warn"];
+  if(f.hasDeal)return["Menghasilkan deal","good"];
+  return["Perlu evaluasi","warn"];
+}
+
+function analisisOf(s,g){
+  const f=s.f,o=[];
+  if(f.fullUtil&&s.conn===0&&s.cont===0){
+    o.push(`Seluruh ${fi(s.tot)} data sudah utilized, dengan ${fi(s.att)} attempt, tetapi tidak ada connected maupun contacted.`);
+  }else{
+    if(f.lowUtil)o.push(`Campaign ini memiliki database ${f.maxTot?"terbesar ":""}(${fi(s.tot)}), tetapi baru ${pct(f.rate)} utilized. Masih terdapat ${fi(f.unut)} data yang belum digunakan.`);
+    else if(f.fullUtil)o.push(s.cont/s.tot<.25?`Database sudah 100% utilized, tetapi hanya ${fi(s.cont)} contacted dari ${fi(s.tot)} data.`:`Database sudah 100% utilized (${fi(s.tot)} data) dan menghasilkan ${fi(s.cont)} contacted.`);
+    else o.push(`Utilization ${pct(f.rate)}${f.unut>0?`; masih ada ${fi(f.unut)} data belum utilized`:""}.`);
+    if(s.conn===0&&s.cont===0)o.push(`Dengan ${fi(s.att)} attempt, tidak ada yang connected maupun contacted.`);
+    else{
+      if(f.isBestContact)o.push(`Produk ini menunjukkan rasio kontak paling baik dibandingkan produk lain (Connected / Attempt ${pct(s.conn/s.att)}). Dari ${fi(s.conn)} connected, sebanyak ${fi(s.cont)} menjadi contacted (${pct(s.cont/s.conn)}).`);
+      else if(f.fullUtil&&s.att>0)o.push(`Dengan ${fi(s.att)} attempt, rasio tersambung per attempt ${pct(s.conn/s.att)}.`);
+      else o.push(`Terdapat ${fi(s.cont)} contacted dari ${fi(s.conn)} connected.`);
+    }
+  }
+  if(s.ut>0&&s.att>0&&!(s.conn===0&&s.cont===0)){
+    const r=s.att/s.ut;
+    if(r>1.5*g.avgAU)o.push(`Aktivitas panggilannya sangat intensif: rata-rata ${n2(r)} attempt per utilized (rata-rata semua produk ${n2(g.avgAU)}).`);
+    else if(r<.75*g.avgAU)o.push(`Rasio attempt hanya ${n2(r)} kali per utilized, lebih rendah dibandingkan rata-rata semua produk (${n2(g.avgAU)}).`);
+  }
+  if(f.hasDeal){
+    const d=[];
+    if(f.maxDl)d.push(`Campaign sudah menghasilkan deal terbanyak, yaitu ${fi(s.dl)}.`);
+    if(f.isBestDeal)d.push(`Efektivitas deal per contacted paling tinggi di antara campaign yang menghasilkan deal (${pct(s.dl/s.cont)}).`);
+    if(!d.length)d.push(`Menghasilkan ${fi(s.dl)} deal${s.cont?` (${pct(s.dl/s.cont)} dari contacted)`:""}.`);
+    o.push(...d);
+  }else if(s.cont>0)o.push("Namun belum ada deal tercatat.");
+  if(s.cfg.sensitive)o.push("Karena sumbernya berkaitan dengan interaksi pengaduan, pendekatan penawaran harus lebih selektif dibandingkan campaign prospek biasa.");
+  return o.join(" ");
+}
+
+const pickTxt=(arr,s,gen)=>{const r=(arr||[]).filter(([c])=>c(s,s.f)).map(([,t])=>t(s,s.f));return r.length?r:gen(s,s.f)};
+
+function prioOf(s){
+  const f=s.f;
+  if(f.small&&f.noContact)return{p:3,ord:1,lbl:"Database review",txt:"Evaluasi kelayakan sebelum dilakukan panggilan ulang"};
+  if(s.cfg.sensitive)return{p:2,ord:2,lbl:"Quality of service",txt:"Pendekatan berbasis kebutuhan dan pengendalian mis-selling"};
+  if(f.isBestDeal)return{p:1,ord:1,lbl:"Optimasi hasil",txt:"Analisis produktivitas attempt, validasi deal, dan realisasi"};
+  if(f.hasDeal&&f.lowUtil)return{p:1,ord:2,lbl:"Optimasi coverage",txt:"Perluasan pemanfaatan database dan penanganan follow up"};
+  if(f.noDeal&&s.cont>=30)return{p:1,ord:3,lbl:"Perbaikan conversion",txt:"Evaluasi alasan tidak terjadi deal dan relevansi penawaran"};
+  if(f.noDeal)return{p:2,ord:1,lbl:"Data & targeting",txt:"Revalidasi data dan segmentasi nasabah"};
+  return{p:2,ord:3,lbl:"Optimasi hasil",txt:"Tingkatkan konversi dan validasi deal dengan unit terkait"};
+}
+
+function gistOf(s,g){
+  const f=s.f;
+  if(f.small&&f.noContact)return `Dari ${fi(s.att)} attempt, belum ada satu pun nasabah yang tersambung.`;
+  if(s.cfg.sensitive)return f.noDeal?`${fi(s.cont)} nasabah berhasil dihubungi (contacted), tetapi belum ada deal. Tawarkan produk hanya bila memang relevan.`:`${fi(s.cont)} contacted dengan ${fi(s.dl)} deal.`;
+  if(f.isBestDeal)return `Dari ${fi(s.cont)} contacted, ${fi(s.dl)} menjadi deal (${pct(s.dl/s.cont)}). Konversi terbaik${s.ut&&s.att/s.ut>1.5*g.avgAU?", tetapi panggilannya sangat banyak":""}.`;
+  if(f.hasDeal&&f.lowUtil)return `Baru ${pct(f.rate)} database terpakai, tetapi sudah menghasilkan ${fi(s.dl)} deal${f.maxDl?" (terbanyak)":""}.`;
+  if(f.noDeal&&s.cont>0&&f.isBestContact)return `Paling mudah dihubungi (${pct(s.conn/s.att)} tersambung per attempt), tetapi belum ada deal.`;
+  if(f.noDeal&&f.fullUtil)return `Database sudah habis dipakai, hanya ${fi(s.cont)} contacted dan belum ada deal.`;
+  if(f.noDeal&&s.cont>0)return `${fi(s.cont)} contacted, tetapi belum ada deal.`;
+  if(f.hasDeal)return `${fi(s.dl)} deal dari ${fi(s.cont)} contacted.`;
+  return "Belum ada hasil yang bisa dinilai.";
+}
+
+const shortName=t=>t.replace(/^Ketersambungan /,"").replace(/^BSN Prioritas — /,"").replace(/^(BSN|MRF) — /,"");
+const AP=[
+ {w:[1,1],t:"Validasi seluruh status disposition, nomor unik, hasil connected/contacted, dan definisi deal",pic:"TL Outbound, Database dan Reporting, QA",out:"Database dan funnel tervalidasi"},
+ {w:[1,2],t:"Segmentasi database Bale Syariah yang belum utilized dan evaluasi intensitas panggilan ETB ONE",pic:"TL Outbound, Product Owner",out:"Prioritized calling list"},
+ {w:[2,2],t:"Review hasil contacted tanpa deal pada Cicil Emas, Refinancing, dan Drop Fund",pic:"QA, Product Owner, TL",out:"Top rejection reasons dan rekomendasi script"},
+ {w:[3,3],t:"Implementasi perbaikan segmentasi, jadwal panggilan, dan coaching agent",pic:"TL Outbound, WFM, QA",out:"Perubahan contact rate dan qualified lead"},
+ {w:[4,4],t:"Evaluasi hasil per campaign dan rekonsiliasi deal dengan outcome aktual",pic:"CXP, Product Owner, Cabang",out:"Campaign performance & conversion report"}
+];
+const LANE=[
+ [1,"Kerjakan lebih dulu","Dampak bisnis terbesar"],
+ [2,"Tahap berikutnya","Perbaiki data dan kualitas layanan"],
+ [3,"Review dulu","Cek kelayakan sebelum dilanjutkan"]
+];
+
+function renderAnalisis(){
+  if(!D)return;
+  const {L,g}=prodStats();
+  const P=L.map(s=>({s,...prioOf(s)}));
+  const pOf=Object.fromEntries(P.map(x=>[x.s.prod,x]));
+
+  /* --- gambaran cepat: tabel skor berwarna --- */
+  const mt=L.map(s=>({s,util:s.tot?s.ut/s.tot:null,au:s.ut?s.att/s.ut:null,ca:s.att?s.conn/s.att:null,cc:s.conn?s.cont/s.conn:null,dc:s.cont?s.dl/s.cont:null}));
+  const mx=k=>Math.max(0,...mt.map(m=>m[k]==null?0:m[k]));
+  const rel=(v,m)=>v==null?"h-n":v===0?"h-r":v/m>=.67?"h-g":v/m>=.34?"h-a":"h-r";
+  const mxCa=mx("ca"),mxCc=mx("cc"),mxDc=mx("dc"),mxDl=Math.max(0,...L.map(s=>s.dl));
+  const cell=(v,c,txt)=>`<td class="${c}">${v==null?"–":txt}</td>`;
+  $("heat").innerHTML=`<thead><tr><th>Produk</th><th title="Data yang sudah dipakai dibanding total data">Utilization</th><th title="Rata-rata berapa kali satu data ditelepon">Attempt per Utilized</th><th title="Panggilan yang tersambung dibanding total attempt">Connected / Attempt</th><th title="Yang benar-benar bicara dibanding yang tersambung">Contacted / Connected</th><th title="Deal dibanding contacted">Deal / Contacted</th><th title="Jumlah deal">Deal</th><th>Status</th><th>Prioritas</th></tr></thead><tbody>`+
+    mt.map(m=>{const b=badgeOf(m.s),p=pOf[m.s.prod];
+      return `<tr><td class="nm"><b>${esc(shortName(m.s.cfg.title))}</b></td>`+
+      cell(m.util,m.util==null?"h-n":m.util>=.9?"h-g":m.util>=.6?"h-a":"h-r",pct(m.util))+
+      cell(m.au,"h-n",m.au==null?"":n2(m.au))+
+      cell(m.ca,rel(m.ca,mxCa),pct(m.ca))+
+      cell(m.cc,rel(m.cc,mxCc),pct(m.cc))+
+      cell(m.dc,rel(m.dc,mxDc),pct(m.dc))+
+      `<td class="${m.s.dl===0?"h-r":m.s.dl/mxDl>=.67?"h-g":"h-a"}">${fi(m.s.dl)}</td>`+
+      `<td class="nm"><span class="bdg ${b[1]}">${esc(b[0])}</span></td><td class="nm"><span class="pri p${p.p}">P${p.p}</span></td></tr>`}).join("")+`</tbody>`;
+
+  /* --- grafik perbandingan --- */
+  const pc=v=>v==null?0:v*100;
+  $("b4").style.height=(L.length*62+90)+"px";
+  const lab={id:"lab",afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.fillStyle="#14291D";x.font="700 10px sans-serif";x.textBaseline="middle";
+    ch.data.datasets.forEach((d,i)=>{ch.getDatasetMeta(i).data.forEach((e,j)=>{const v=d.data[j];if(v>0)x.fillText(v.toFixed(1).replace(".",",")+"%",e.x+4,e.y)})});x.restore()}};
+  mkChart("c4",{type:"bar",plugins:[lab],data:{labels:mt.map(m=>shortName(m.s.cfg.title)),datasets:[
+    {label:"Connected / Attempt",data:mt.map(m=>pc(m.ca)),backgroundColor:"#56B586",borderRadius:3},
+    {label:"Contacted / Connected",data:mt.map(m=>pc(m.cc)),backgroundColor:"#F2B83B",borderRadius:3},
+    {label:"Deal / Contacted",data:mt.map(m=>pc(m.dc)),backgroundColor:"#0B5A34",borderRadius:3}]},
+    options:{indexAxis:"y",maintainAspectRatio:false,layout:{padding:{right:40}},plugins:{legend:{position:"top",labels:{boxWidth:12}},title:{display:true,text:"Perbandingan efektivitas tiap tahap (%)"},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.x.toFixed(1).replace(".",",")}%`}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+"%"},grid:{color:"#E8EFEA"}},y:{ticks:{font:{size:11}}}}}});
+
+  /* --- kartu per produk --- */
+  $("pa").innerHTML=L.map((s,i)=>{
+    const b=badgeOf(s),p=pOf[s.prod];
+    const tiles=s.cfg.tiles?`<div class="tiles">${s.cfg.tiles(s).map(k=>`<div class="tile"><b>${k[1]}</b><small>${k[0]}</small></div>`).join("")}</div>`:"";
+    const steps=[["Total data",s.tot,"","#0B5A34"],["Utilized",s.ut,"dari total data","#17844C"],["Connected",s.conn,"dari utilized","#2F9E68"],["Contacted",s.cont,"dari connected","#56B586"],["Follow up",s.fu,"dari contacted",GR[4][1]],["Deal",s.dl,"dari contacted",GR[5][1]]];
+    const prev=[null,s.tot,s.ut,s.conn,s.cont,s.cont];
+    const funnel=steps.map((x,k)=>`<div class="frow"><span>${x[0]}</span><div class="tr"><div style="width:${s.tot&&x[1]?Math.max(1.5,Math.min(100,x[1]/s.tot*100)):0}%;background:${x[3]}"></div></div><div class="v">${fi(x[1])}<small>${k&&prev[k]?pct(x[1]/prev[k])+" "+x[2]:(k?"–":"")}</small></div></div>`).join("");
+    const st=pickTxt(s.cfg.strat,s,gStrat).join(" "),pr=pickTxt(s.cfg.prio,s,gPrio).join(" ");
+    return `<div class="pcard"><div class="phead"><span class="pnum">${i+1}</span><h3>${esc(s.cfg.title)}</h3><span class="bdg ${b[1]}">${esc(b[0])}</span><span class="pri p${p.p}">P${p.p}</span></div>`+
+      `<div class="gist">💡 ${gistOf(s,g)}</div>${tiles}`+
+      `<div class="pbody"><div><div class="fsub">Alur dari data sampai deal</div>${funnel}<div class="fnote">Panjang batang dibanding total data. Attempt: ${fi(s.att)}${s.ut?` (${n2(s.att/s.ut)} per utilized)`:""}.</div></div>`+
+      `<div><div class="blk"><strong>Analisis</strong>${analisisOf(s,g)}</div><div class="blk s"><strong>Strategi</strong>${st}</div><div class="blk p"><strong>Prioritas</strong>${pr}</div></div></div></div>`;
+  }).join("");
+
+  /* --- papan prioritas --- */
+  const sorted=P.slice().sort((a,b)=>a.ord-b.ord||b.s.dl-a.s.dl);
+  $("lanes").innerHTML=LANE.map(([n,t,d])=>{
+    const items=sorted.filter(x=>x.p===n);
+    return `<div class="lane l${n}"><h4><span class="pri p${n}">P${n}</span>${t}</h4><small>${d}</small>`+
+      (items.map(x=>`<div class="lcard"><b>${esc(x.s.cfg.title)}</b><em>${esc(x.lbl)}</em><div>${esc(x.txt)}</div></div>`).join("")||`<div class="lcard" style="color:var(--muted)">Tidak ada produk.</div>`)+`</div>`;
+  }).join("");
+
+  /* --- timeline 30 hari --- */
+  $("gantt").innerHTML=`<div class="gh" style="grid-row:1;grid-column:1">Kegiatan</div>`+[1,2,3,4].map(w=>`<div class="gh" style="grid-row:1;grid-column:${w+1}">Minggu ${w}</div>`).join("")+
+    AP.map((a,i)=>{const r=i+2;
+      return `<div class="gd" style="grid-row:${r};grid-column:1"><b>${a.t}</b><small>PIC: ${a.pic}</small><small>Output: ${a.out}</small></div>`+
+        [1,2,3,4].map(w=>`<div class="gc" style="grid-row:${r};grid-column:${w+1}"></div>`).join("")+
+        `<div class="gbar" style="grid-row:${r};grid-column:${a.w[0]+1} / ${a.w[1]+2}">${a.w[0]===a.w[1]?"Minggu "+a.w[0]:"Minggu "+a.w[0]+"–"+a.w[1]}</div>`}).join("");
+
+  /* --- catatan data --- */
+  const dq=[];
+  dq.push(`<div class="note">⚠️ Total ${fi(g.att)} attempt dapat mencakup panggilan berulang pada nasabah yang sama. Maka <b>Connected / Attempt</b> (${pct(g.att?g.conn/g.att:NaN)}) bukan berarti ${pct(g.att?g.conn/g.att:NaN)} nasabah unik berhasil tersambung. Untuk menilai reach yang sesungguhnya, diperlukan <em>unique connected customer</em>.</div>`);
+  const odd=L.filter(s=>s.cont>s.conn);
+  if(odd.length)dq.unshift(`<div class="note hi">⚠️ Contacted lebih besar dari Connected pada: <b>${odd.map(s=>esc(s.cfg.title)).join(", ")}</b>. Keduanya tidak boleh dianggap funnel yang sama sebelum definisinya dicek.</div>`);
+  $("dq").innerHTML=dq.join("");
+}
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-j]");if(b){const t=$(b.dataset.j);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+
 function pick(c){SEL=SEL===c?null:c;render()}
 function drill(rs){
   const el=$("drill");if(SEL==null){el.classList.add("hide");return}
@@ -569,7 +873,7 @@ function show(buf,name){
   $("err").classList.add("hide");
   try{
     const data=parse(buf);
-    D=data;AN=anomalies(D.included);SEL=null;$("fname").textContent=name;
+    D=data;SEL=null;$("fname").textContent=name;
     const opt=(a,t)=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
     $("fg").innerHTML=opt(PRODUCT_RULES.map(p=>p.prod),"Semua Produk");
     $("out").classList.remove("hide");render();return true;
